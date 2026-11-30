@@ -50,7 +50,7 @@ results <- benchmark_parallel(
 #> Processing 1 files using 2 cores (2 thread(s)/worker)
 print(results)
 #>   cores    time_sec   speedup
-#> 1     1 0.001841784 1.0000000
-#> 2     2 0.002516031 0.7320193
+#> 1     1 0.002271891 1.0000000
+#> 2     2 0.003007412 0.7554305
 # }
 ```
