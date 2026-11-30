@@ -18,6 +18,18 @@ compiled into `longchar.cpp`). Only the Praat sources that are compiled or
 included were kept; unused upstream subtrees, GUI/manual sources and duplicate
 trees were removed.
 
+`R CMD check` reports:
+
+```
+* checking installed package size ... INFO
+  installed size is 26.5Mb
+  sub-directories of 1Mb or more:
+    extdata   1.2Mb
+    libs     22.1Mb
+```
+
+We have removed non-code material from the package wherever possible.
+
 ### Build and compiled code
 
 - `src/Makevars` contains no non-portable flags. Floating-point contraction is
@@ -57,7 +69,7 @@ trees were removed.
 
 ### Test environments
 
-- local macOS 27.2 (aarch64), R 4.6.1: `R CMD check --as-cran` on
+- local macOS 27.2.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
   `pladdrr_5.2.0.tar.gz`, including `--run-donttest`
 - win-builder, R-release and R-devel (r90926), 2026-11-26
 - CRAN incoming pretest, Debian (R-devel r90991) and Windows (r90926), 2026-11-26
