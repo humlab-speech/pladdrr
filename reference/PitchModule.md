@@ -87,13 +87,13 @@ pitch <- sound$to_pitch()
 pitch$duration
 #> function (...) 
 #> method(x, ...)
-#> <bytecode: 0x62ca98e24a78>
-#> <environment: 0x62ca9a1adc58>
+#> <bytecode: 0x59dcb440eff0>
+#> <environment: 0x59dcb2755b08>
 pitch$nx
 #> function (...) 
 #> method(x, ...)
-#> <bytecode: 0x62ca98e24a78>
-#> <environment: 0x62ca9adf3668>
+#> <bytecode: 0x59dcb440eff0>
+#> <environment: 0x59dcb284f9c0>
 
 # Query methods
 pitch$get_mean(0, 0, "hertz")  # Mean F0 in Hz
