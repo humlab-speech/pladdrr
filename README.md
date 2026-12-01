@@ -11,7 +11,8 @@
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://github.com/humlab-speech/pladdrr/blob/main/COPYING)
 ![GitHub R package version](https://img.shields.io/github/r-package/v/humlab-speech/pladdrr?label=version)
 ![Rcpp Modules](https://img.shields.io/badge/modules-38-blue)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21884217.svg)](https://doi.org/10.5281/zenodo.21884217) 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686493.svg)](https://doi.org/10.5281/zenodo.24686493)
+
 
 <!-- badges: end -->
 
