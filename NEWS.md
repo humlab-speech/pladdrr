@@ -4,6 +4,15 @@
   LAME/libmad files were removed from the tarball. `Sound$save(format = "MP3")`
   now errors instead of reaching Praat's unsupported code path.
 
+## CRAN review fixes
+
+* `Authors@R` and `inst/COPYRIGHTS` list the authors and copyright holders of
+  the bundled third-party code.
+* The parallel helpers divide an explicit `pladdrr_threads()` cap among their
+  workers instead of the machine's full CPU count.
+* Vignettes, example scripts and tests use at most two threads; example scripts
+  restore `par()`.
+
 ## CRAN check fixes (win-builder and incoming pretest)
 
 * Documentation: the ten exported constructors and deprecated aliases that

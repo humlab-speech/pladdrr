@@ -149,9 +149,7 @@ pladdrr_warning_cond <- function(klass, routine, param, message,
 #' formant <- sound$to_formant_burg()
 #' tryCatch(
 #'   with_pladdrr_errors(
-#'     pladdrr:::formant_get_multiple_formants_at_times(
-#'       formant$.xptr, times = c(0.1, 0.2), formant_numbers = 0L
-#'     )
+#'     get_formants_at_times(formant, times = c(0.1, 0.2), formant_numbers = 0L)
 #'   ),
 #' pladdrr_input_error = function(e) message("bad input: ", conditionMessage(e))
 #' )

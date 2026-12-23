@@ -2,7 +2,8 @@
 # Demonstrates complete workflow for vowel acoustics research
 # From annotation to F1-F2 plotting and statistical analysis
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 cat(
   "================================================================================\n")

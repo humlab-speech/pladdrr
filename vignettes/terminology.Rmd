@@ -12,6 +12,7 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 pladdrr returns what Praat returns. This page states, in one place, what each

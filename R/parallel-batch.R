@@ -33,7 +33,9 @@
   if (!is.null(threads_per_worker)) {
     return(max(1L, as.integer(threads_per_worker)))
   }
-  total <- .pladdrr_available_cpus()
+  # An explicit pladdrr_threads() cap bounds the total across all workers.
+  total <- tryCatch(.pladdrr_get_threads_cpp()$max_threads,
+                    error = function(e) .pladdrr_available_cpus())
   if (is.na(total) || total < 1L) total <- n_cores
   max(1L, total %/% max(1L, as.integer(n_cores)))
 }

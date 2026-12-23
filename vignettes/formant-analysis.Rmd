@@ -22,6 +22,7 @@ pladdrr provides multiple methods for formant extraction. This vignette covers w
 
 ```{r setup}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 library(ggplot2)
 ```
 

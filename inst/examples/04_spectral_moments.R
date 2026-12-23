@@ -37,7 +37,8 @@
 #' - No separate praat.call() function needed
 #' - Returns R data.frame instead of pandas DataFrame
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 #' Compute Spectral Moments from Sound
 #'
@@ -210,7 +211,7 @@ if (interactive()) {
                 max(moments$centre_of_gravity)))
     
     # Plot results
-    par(mfrow = c(2, 2))
+    oldpar <- par(mfrow = c(2, 2))
     
     plot(moments$time, moments$centre_of_gravity, type = "l",
          xlab = "Time (s)", ylab = "Frequency (Hz)",
@@ -230,7 +231,7 @@ if (interactive()) {
          main = "Kurtosis", col = "purple", lwd = 2)
     abline(h = 3, lty = 2, col = "gray")  # Normal distribution reference
     
-    par(mfrow = c(1, 1))
+    par(oldpar)
   }
   
   # Example 3: Comparison of different sounds

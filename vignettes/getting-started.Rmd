@@ -34,6 +34,7 @@ install.packages("pladdrr", type = "source")
 
 ```{r}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 ## Creating and Loading Sounds

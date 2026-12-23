@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 ## Introduction

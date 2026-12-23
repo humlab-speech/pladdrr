@@ -3,6 +3,7 @@
 #  praat_intensity.py
 
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # Example 1: Basic Pitch Extraction ==========================================
 # Replaces: praat_pitch.py / praat_pitch_from_sound()

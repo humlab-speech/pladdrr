@@ -8,5 +8,6 @@
 
 library(testthat)
 library(pladdrr)
+pladdrr_threads(2)  # CRAN: at most 2 cores
 
 test_check("pladdrr")

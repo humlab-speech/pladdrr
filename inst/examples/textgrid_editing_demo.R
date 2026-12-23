@@ -3,7 +3,8 @@
 # of the speaker package, addressing the critical gaps identified in the
 # Praat Replication Gap Analysis
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # ============================================================================
 # PART 1: Reading and Querying TextGrid

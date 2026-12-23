@@ -2,6 +2,7 @@
 # R implementation to replace praat_spectral_moments.py
 
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # NOTE: This example shows the INTENDED API for spectral analysis.
 # spectral_moments() function is planned for Phase 2.5 implementation.
@@ -123,7 +124,7 @@ plot_spectral_evolution <- function(audio_file,
     n_formants)
   
   # Create multi-panel plot
-  par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
+  oldpar <- par(mfrow = c(2, 1), mar = c(4, 4, 2, 1))
   
   # Panel 1: Approximate center of gravity
   plot(spectral_data$time, spectral_data$approx_cog,
@@ -139,7 +140,7 @@ plot_spectral_evolution <- function(audio_file,
        main = "Spectral Spread")
   grid()
   
-  par(mfrow = c(1, 1))
+  par(oldpar)
   
   invisible(spectral_data)
 }

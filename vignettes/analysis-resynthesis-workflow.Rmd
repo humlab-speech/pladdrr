@@ -33,6 +33,7 @@ This workflow supports several speech research applications:
 
 ```{r setup, message=FALSE}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 library(ggplot2)
 ```
 

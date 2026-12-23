@@ -66,6 +66,7 @@ For demonstration, we create a 5-second audio signal. In real research, you woul
 
 ```{r create_audio}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # Create synthetic audio (440 Hz tone)
 sound <- Sound$create_tone(

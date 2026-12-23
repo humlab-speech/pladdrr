@@ -2,7 +2,8 @@
 # Demonstrates efficient processing of large annotated corpora
 # Uses real benchmark data from inst/extdata/
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 cat(
   "================================================================================\n")

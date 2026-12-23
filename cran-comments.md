@@ -1,6 +1,20 @@
-## Submission notes
+## Resubmission
 
-This is a new submission (version 5.2.0).
+This is a new submission, revised after review by Leonore Hochhauser.
+
+- Removed the redundant "from R" at the start of the Description.
+- Acronyms: PCA, MFCC and LFCC are now written out in words.
+- Single quotes are used only for the software name 'Praat'.
+- `man/with_pladdrr_errors.Rd` no longer uses `:::`; the example calls an
+  exported function.
+- `inst/examples/` scripts now save and restore `par()`.
+- At most 2 cores: every vignette, `inst/examples/` script and the test runner
+  call `pladdrr_threads(2)`, and the parallel helpers now divide that cap among
+  their workers.
+- Authors and copyright holders: all holders and authors named in the notices of
+  the bundled third-party code are now in `Authors@R` (roles `ctb`/`cph`), with
+  package contributors as `ctb`. `inst/COPYRIGHTS` lists them by component, and
+  the `Copyright` field points to it.
 
 pladdrr is an object-oriented R interface to Praat's phonetic-analysis DSP
 routines. It vendors a curated subset of Praat's C++ source (`src/praat.github.io`)
@@ -22,7 +36,7 @@ trees were removed.
 
 ```
 * checking installed package size ... INFO
-  installed size is 26.5Mb
+  installed size is 26.6Mb
   sub-directories of 1Mb or more:
     extdata   1.2Mb
     libs     22.1Mb
@@ -48,25 +62,6 @@ We have removed non-code material from the package wherever possible.
   report "ISO C forbids braced-groups within expressions" from
   `flac_private_macros.h`.
 
-### Changes since the 2026-11-26 win-builder and pretest runs
-
-- `License: GPL-3` replaces `GPL-3 + file LICENSE`, and the `LICENSE` stub is
-  gone. GPL-3 needs no stub, and the stub made the incoming check echo the whole
-  file under "License components with restrictions and base license permitting
-  such". `COPYING` carries the full GPL-3 text, `inst/COPYRIGHTS` the
-  third-party attributions.
-- `DESCRIPTION` wording no longer triggers "Possibly misspelled words in
-  DESCRIPTION" (that aspell pass ignores `inst/WORDLIST`): "formant tracking",
-  "cepstral coefficients" and the bare `R-Praat` were reworded.
-- `README.md` links the license badge to `COPYING` in the repository; the
-  `www.gnu.org` URL timed out in win-builder's URL check.
-- Documentation: the ten exports listed by R-devel's "Exported functions without
-  usage information" diagnostic (`Cepstrum`, `IntensityTier`, `Spectrogram`,
-  `PowerCepstrum`, `PraatMatrix`, `get_sound_values_zerocopy`,
-  `sound_as_matrix_zerocopy`, `is_zerocopy_vector`, `KlattGrid_createExample`,
-  `KlattGrid_createFromVowel`) now have `\usage` entries and, for the five
-  constructors, `\arguments` entries. `tools::codoc()` reports no mismatches.
-
 ### Test environments
 
 - local macOS 27.2.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
@@ -77,21 +72,12 @@ We have removed non-code material from the package wherever possible.
 ### R CMD check results
 
 On the tarball of this submission, `R CMD check --as-cran` (local R 4.6.1)
-reports 0 errors, 0 warnings and 2 notes:
+with `--run-donttest` reports 0 errors, 0 warnings and 3 notes:
 
 - CRAN incoming feasibility: "New submission".
+- Examples with elapsed time > 5s: the three XPtr examples
+  (`create_window_xptr`, `apply_window_xptr`, `textgrid_filter_xptr`), which
+  compile C++ with RcppXPtrUtils, and `pladdrr-references`. CPU time is at most
+  1.5s for each.
 - HTML manual validation skipped because the local HTML Tidy is too old (local
   environment only).
-
-The 2026-11-26 win-builder and pretest runs predate the fixes above. Their
-findings, all now addressed:
-
-- WARNING, install (Windows): "ISO C forbids braced-groups within expressions
-  [-Wpedantic]" from `src/praat.github.io/external/flac/flac_private_macros.h`.
-  R's Windows CFLAGS include `-pedantic`; the Debian run compiles with clang,
-  which does not take that header branch, hence no warning there.
-- NOTE, incoming feasibility: license-component pointer for
-  `GPL-3 + file LICENSE` with the whole file echoed, "Possibly misspelled words
-  in DESCRIPTION" (Praat/cepstral/formant), and a `www.gnu.org` URL timeout.
-- INFO, Debian pretest (R-devel r90991): "Exported functions without usage
-  information" for the ten names listed above.

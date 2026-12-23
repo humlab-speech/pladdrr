@@ -3,7 +3,8 @@
 #  analysis
 # This example shows how to use speaker for real-world phonetic research
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 cat(
   "================================================================================\n")

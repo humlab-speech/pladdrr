@@ -84,6 +84,7 @@ a single call is not expected to help — measure your own workload with
 
 ```{r tier1}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 wav_file <- system.file("extdata", "test.flac", package = "pladdrr")
 

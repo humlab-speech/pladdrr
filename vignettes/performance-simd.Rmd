@@ -25,6 +25,7 @@ and how to measure the effect on your own hardware and workload.
 
 ```{r setup}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 ## What is SIMD?

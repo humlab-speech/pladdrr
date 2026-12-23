@@ -18,17 +18,17 @@ This package includes code from the following third-party projects:
 
 2. GNU Scientific Library (GSL)
    ----------------------------
-   Copyright (C) Free Software Foundation
-   License: GPL-3
+   Copyright (C) Free Software Foundation, Inc. and the GSL authors:
+     Gerard Jungman, Brian Gough, James Theiler, Thomas Walter, Jim Davies,
+     Michael Booth, Reid Priedhorsky, Patrick Alken, Ivo Alxneit,
+     David Morrison, Fabrice Rossi, Jason H. Stover, Lowell Johnson,
+     Mark Galassi, Simone Piccardi, Szymon Jaroszewicz, Jorma Olavi Tähtinen
+   License: GPL-3-or-later
    Website: https://www.gnu.org/software/gsl/
 
-   The GNU Scientific Library is a numerical library for C and C++ programmers.
-   Used for statistical analysis functions in pladdrr. GSL is a system
-   SystemRequirements dependency (see DESCRIPTION): pladdrr's configure
-   script locates and dynamically links an installed GSL via gsl-config or
-   pkg-config. No GSL source is vendored in this package.
-
-   Full license text: https://www.gnu.org/licenses/gpl-3.0.html
+   GSL headers are bundled in src/praat.github.io/external/gsl/. No GSL
+   library sources are bundled; the library itself is a system dependency
+   (see SystemRequirements in DESCRIPTION), located by configure.
 
 3. pocketfft
    ---------
@@ -92,6 +92,33 @@ This package includes code from the following third-party projects:
    When distributed as part of pladdrr, Opusfile code is included
    under the overall GPL-3 license (BSD is GPL-compatible).
 
+6. Other components of the Praat source tree
+   -----------------------------------------
+   All paths are below src/praat.github.io/. The notices in the individual
+   files apply.
+
+   external/glpk/ (headers; GPL-3-or-later): Andrew Makhorin,
+     Heinrich Schuchardt; AMD/COLAMD parts Timothy A. Davis
+   external/espeak/ (headers; GPL-3-or-later): Jonathan Duddington,
+     Reece H. Dunn, Juho Hiltunen, Gilles Casse, Jon Iles, Nick Ing-Simmons
+   external/portaudio/ (headers; MIT): Ross Bencina, Phil Burk, David Viens,
+     Andrew Baldwin, Robert Marsanyi, Dmitry Kostjuchenko, Bjorn Roche
+   external/mp3/ (GPL-2-or-later): Erez Volk
+   external/opusfile/ (BSD-3-Clause): also Google Inc., Vidyo Inc., Parrot
+   external/vorbis/: Christopher (Monty) Montgomery
+   melder/, dwsys/, fon/: Erez Volk, Tom Naughton, Hansjoerg Mixdorff,
+     Apple Computer, Inc., Unicode, Inc. (Unicode character data),
+     Makoto Matsumoto and Takuji Nishimura (Mersenne Twister),
+     Henry Spencer, the NEdit developers and the University of Toronto
+     (regular expressions), Andrei Alexandrescu (median selection,
+     Boost Software License 1.0), The R Core Team and Ross Ihaka (code from R),
+     Royal Statistical Society (algorithm AS 70)
+
+   src/pocketfft/ also carries notices of Peter Bell, Tan Ping Liang,
+   Matteo Frigo, the Massachusetts Institute of Technology and Cris Luengo.
+
+Contributors to pladdrr itself: Tomas Skotare, Johan von Boer.
+
 Not distributed
 ---------------
 src/pffft/ is present in the development repository as a git submodule
@@ -107,7 +134,8 @@ License Compatibility Summary
 All third-party components are compatible with GPL-3:
 
 - GPL-2-or-later (Praat): Can be distributed under GPL-3
-- GPL-3 (GSL): Exact match
+- GPL-3-or-later (GSL, GLPK, eSpeak NG): Exact match
+- MIT (PortAudio), BSL-1.0 (median selection): Permissive, GPL-compatible
 - BSD-3-Clause (pocketfft, Vorbis, Opusfile): Permissive, GPL-compatible
 
 The pladdrr package as a whole is distributed under GPL-3.

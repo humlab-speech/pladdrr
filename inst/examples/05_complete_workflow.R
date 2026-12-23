@@ -1,7 +1,8 @@
 # Complete Phonetic Analysis Workflow
 # End-to-end example combining all speaker package capabilities
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # WORKFLOW 1: Single Speaker Analysis =========================================
 
@@ -142,7 +143,7 @@ analyze_speaker <- function(audio_file,
     dev.new(width = 10, height = 8)
   }
   
-  par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+  oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
   
   # Panel 1: Pitch contour
   plot(pitch_df$time, pitch_df$frequency,
@@ -191,7 +192,7 @@ analyze_speaker <- function(audio_file,
                                              "_analysis.pdf")), "\n")
   }
   
-  par(mfrow = c(1, 1))  # Reset
+  par(oldpar)
   
   # Save CSV files if output directory specified
   if (!is.null(output_dir)) {

@@ -1,7 +1,8 @@
 # Example 6: TextGrid Analysis and Manipulation
 # Demonstrates comprehensive TextGrid functionality with real data
 
-library(speaker)
+library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 cat(
   "================================================================================\n")

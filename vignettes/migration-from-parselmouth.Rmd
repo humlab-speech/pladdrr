@@ -58,6 +58,7 @@ sound = pm.Sound("audio.wav")
 **pladdrr:**
 ```{r}
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
 ```

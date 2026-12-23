@@ -2,6 +2,7 @@
 # R implementation to replace praat_voice_report_memory.py
 
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # NOTE: This example shows the INTENDED API for voice quality analysis.
 # These functions are planned for Phase 2.5 implementation.
@@ -273,7 +274,7 @@ plot_voice_profile <- function(audio_file,
   intensity_df <- as.data.frame(intensity)
   
   # Create multi-panel plot
-  par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+  oldpar <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
   
   # Panel 1: Pitch contour
   plot(pitch_df$time, pitch_df$frequency, 
@@ -309,7 +310,7 @@ plot_voice_profile <- function(audio_file,
          col = "red", lwd = 2, lty = 2)
   grid()
   
-  par(mfrow = c(1, 1))  # Reset
+  par(oldpar)
   
   invisible(
     list(pitch = pitch_df, formants = formant_df, intensity = intensity_df))

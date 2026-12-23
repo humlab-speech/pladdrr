@@ -13,6 +13,7 @@
 # 4. Interpreting CPPS values for voice quality
 
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 # Load test sound (should be voiced speech, ideally 3+ seconds)
 # For this example, we'll use the package test file

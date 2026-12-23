@@ -4,6 +4,7 @@
 #' for WAV files of different sizes.
 
 library(pladdrr)
+pladdrr_threads(2)  # use at most 2 threads
 
 benchmark_native_io <- function(file_path, n_iterations = 100) {
   cat("\nBenchmarking:", basename(file_path), "\n")

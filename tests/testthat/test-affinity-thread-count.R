@@ -65,7 +65,8 @@ test_that("automatic thread count and batch defaults follow a taskset CPU mask",
       "  pladdrr_threads(0)$processors, '|', pladdrr_threads(0)$max_threads, '|',\n",
       "  pladdrr_threads(1)$max_threads, '|',\n",
       "  pladdrr:::.default_n_cores(), '|',\n",
-      "  pladdrr:::.pladdrr_worker_thread_budget(2L), '\\n', sep = ' ')\n"
+      "  {pladdrr_threads(0); ",
+      "  pladdrr:::.pladdrr_worker_thread_budget(2L)}, '\\n', sep = ' ')\n"
     )
     out <- system2(Sys.which("taskset"),
       c("-c", mask, shQuote(file.path(R.home("bin"), "R")), "--quiet", "--slave",
