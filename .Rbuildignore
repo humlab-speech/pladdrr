@@ -120,6 +120,8 @@ manual_.*\.cpp$
 # Contributor/agent docs and pkgdown-only articles: published on the site, not shipped
 ^vignettes/agents$
 ^vignettes/articles$
+# Locally rendered output (git-ignored, but R CMD build would ship it)
+^vignettes/.*\.(html|pdf)$
 
 # Vendored Praat sources not listed in src/Makevars.in (GUI/manual/editor code); never compiled
 ^src/praat\.github\.io/dwsys/ChebyshevSeries\.cpp$

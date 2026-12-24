@@ -14,7 +14,7 @@ This package includes code from the following third-party projects:
    are licensed under GPL-2-or-later, with newer files under GPL-3-or-later.
    All GPL-2-or-later code is compatible with GPL-3 distribution.
    
-   See src/praat.github.io/docs/LICENSE.txt for full Praat licensing details.
+   The full GPL-3 text is in the top-level COPYING file.
 
 2. GNU Scientific Library (GSL)
    ----------------------------
@@ -22,7 +22,7 @@ This package includes code from the following third-party projects:
      Gerard Jungman, Brian Gough, James Theiler, Thomas Walter, Jim Davies,
      Michael Booth, Reid Priedhorsky, Patrick Alken, Ivo Alxneit,
      David Morrison, Fabrice Rossi, Jason H. Stover, Lowell Johnson,
-     Mark Galassi, Simone Piccardi, Szymon Jaroszewicz, Jorma Olavi Tähtinen
+     Mark Galassi, Simone Piccardi, Szymon Jaroszewicz, Jorma Olavi Tähtinen, Tuomo Keskitalo
    License: GPL-3-or-later
    Website: https://www.gnu.org/software/gsl/
 
@@ -104,7 +104,8 @@ This package includes code from the following third-party projects:
    external/portaudio/ (headers; MIT): Ross Bencina, Phil Burk, David Viens,
      Andrew Baldwin, Robert Marsanyi, Dmitry Kostjuchenko, Bjorn Roche
    external/mp3/ (GPL-2-or-later): Erez Volk
-   external/opusfile/ (BSD-3-Clause): also Google Inc., Vidyo Inc., Parrot
+   external/opusfile/ (BSD-3-Clause): also Google Inc., Vidyo Inc., Parrot,
+     Andrew Allen, Koen Vos
    external/vorbis/: Christopher (Monty) Montgomery
    melder/, dwsys/, fon/: Erez Volk, Tom Naughton, Hansjoerg Mixdorff,
      Apple Computer, Inc., Unicode, Inc. (Unicode character data),

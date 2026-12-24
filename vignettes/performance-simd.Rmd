@@ -488,58 +488,13 @@ Focus your own optimization efforts on:
 Beyond SIMD, pladdrr provides a set of **advanced APIs** for batch processing
 workflows that would otherwise cross the R/C++ boundary once per query.
 
-### Batch Statistics API
-
-When calculating statistics over multiple time intervals, use batch functions instead of repeated R method calls:
-
-```{r batch-statistics}
-# Create pitch object
-sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
-pitch <- sound$to_pitch_cc()
-
-# Define 100 time intervals covering the file's duration
-# (adjust the upper bound to your own recording's length)
-from_times <- seq(0, sound$get_total_duration() - 0.1, length.out = 100)
-to_times <- from_times + 0.1
-metrics <- c("min", "max", "mean", "stdev", "q25", "q75")
-
-# Individual R method calls (100 * 6 = 600 R<->C++ boundary crossings)
-for (i in 1:100) {
-  min_val <- pitch$get_minimum(from_times[i], to_times[i], "hertz")
-  max_val <- pitch$get_maximum(from_times[i], to_times[i], "hertz")
-  # ... etc
-}
-
-# Single C++ call (1 boundary crossing); pitch_get_statistics_batch()
-# is an internal function, accessed with the ::: operator
-stats_matrix <- pladdrr:::pitch_get_statistics_batch(
-  pitch$.xptr,
-  from_times,
-  to_times,
-  metrics,
-  unit = 0L  # Hertz
-)
-# Returns: 100 x 6 matrix with all statistics
-```
-
-Similar functions exist for Intensity:
-
-```{r intensity-batch}
-intensity <- sound$to_intensity()
-intensity_stats <- pladdrr:::intensity_get_statistics_batch(
-  intensity$.xptr,
-  from_times,
-  to_times,
-  c("min", "max", "mean"),
-  averaging_method = 1L  # Energy averaging
-)
-```
-
 ### Fast CPPS API
 
 For AVQI and voice quality analysis, use the fast CPPS functions:
 
 ```{r cpps-fast}
+sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
+
 # R6 method dispatch
 cpps_standard <- {
   pcep <- sound$to_powercepstrogram(60, 0.002, 5000, 50)
@@ -559,28 +514,13 @@ cpps_fast <- calculate_cpps_fast(
 
 ### Adaptive Pitch Range (for VUV analysis)
 
-For two-pass pitch analysis, get quartiles and adaptive range in a single call:
+For two-pass pitch analysis, a single call estimates the range and re-extracts
+pitch with it:
 
 ```{r adaptive-range}
-# Create initial pitch estimate
-pitch <- sound$to_pitch_cc(pitch_floor = 50, pitch_ceiling = 800)
-
-# Get Q1, Q3, and adaptive range in one call
-# pitch_get_adaptive_range() is an internal function, accessed with :::
-adaptive <- pladdrr:::pitch_get_adaptive_range(
-  pitch$.xptr,
-  from_time = 0,
-  to_time = 0,  # 0 = full duration
-  q1_factor = 0.75,
-  q3_factor = 1.5
-)
-# Returns: list(q1, q3, min_pitch, max_pitch)
-
-# Second pass with refined range
-pitch2 <- sound$to_pitch_cc(
-  pitch_floor = adaptive$min_pitch,
-  pitch_ceiling = adaptive$max_pitch
-)
+adaptive <- two_pass_adaptive_pitch(sound)
+pitch2 <- Pitch(.xptr = adaptive$pitch)
+c(adaptive$min_pitch, adaptive$max_pitch)
 ```
 
 ### XPtr Window Functions (RcppXPtrUtils)
@@ -627,10 +567,8 @@ clipped <- apply_transform_xptr(sound, soft_clip)
 
 | API | Use When |
 |-----|----------|
-| `pitch_get_statistics_batch()` | >10 intervals, multiple metrics |
-| `intensity_get_statistics_batch()` | >10 intervals, multiple metrics |
 | `calculate_cpps_fast()` | AVQI, voice quality analysis |
-| `pitch_get_adaptive_range()` | Two-pass pitch analysis |
+| `two_pass_adaptive_pitch()` | Two-pass pitch analysis |
 | `apply_window_xptr()` | Custom windowing on large files |
 | `apply_transform_xptr()` | Custom DSP on large files |
 
