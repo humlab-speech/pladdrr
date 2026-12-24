@@ -21,7 +21,7 @@
 #'
 #' R (speaker):
 #' ```r
-#' library(speaker)
+#' library(pladdrr)
 #' sound <- Sound$new("audio.wav")
 #' spectrogram <- sound$to_spectrogram(window_length = 0.005, max_frequency =
 #'  5000,
@@ -38,6 +38,7 @@
 #' - Returns R data.frame instead of pandas DataFrame
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 #' Compute Spectral Moments from Sound
@@ -165,10 +166,7 @@ if (interactive()) {
   cat("-------------------------\n")
   
   # Create a synthetic vowel (e.g., /a/)
-  sound_vowel <- Sound$create_simple(
-    duration = 1.0,
-    sampling_frequency = 44100
-  )
+  sound_vowel <- Sound$create_tone(frequency = 440, duration = 1.0)
   
   # Compute spectral moments
   moments <- praat_spectral_moments(
@@ -355,3 +353,5 @@ if (interactive()) {
 #' - Native R data structures
 #' - No intermediate string parsing
 #' - Type safety via R6 validation
+
+pladdrr_threads(old_threads)  # restore the previous setting

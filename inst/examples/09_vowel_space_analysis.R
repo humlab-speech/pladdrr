@@ -3,6 +3,7 @@
 # From annotation to F1-F2 plotting and statistical analysis
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 cat(
@@ -38,24 +39,15 @@ cat("Creating synthetic multi-vowel audio...\n")
 # /o/: F1≈500 Hz, F2≈900 Hz
 # /u/: F1≈300 Hz, F2≈800 Hz
 
-sound <- Sound$create_simple(
-  xmin = 0,
-  xmax = 10,
-  sampling_frequency = 16000,
-  formula = "0.3 * sin(2*pi*100*x)"  # Simple carrier
-)
+t <- seq(0, 10, by = 1 / 16000)
+sound <- Sound$from_values(0.3 * sin(2*pi*100*t), 16000)
 
 cat("  ✓ Created 10-second audio at 16 kHz\n\n")
 
 # Create TextGrid with vowel annotations
 cat("Creating vowel annotations...\n")
 
-tg <- TextGrid$create(
-  xmin = 0,
-  xmax = 10,
-  tier_names = c("vowels", "context"),
-  point_tiers = c(FALSE, FALSE)
-)
+tg <- TextGrid$create(0, 10, "vowels context")
 
 # Define vowel segments
 # Format: start, end, vowel_label, word_context
@@ -77,7 +69,7 @@ for (i in seq_len(nrow(vowel_data))) {
 }
 
 for (i in seq_len(nrow(vowel_data))) {
-  tg$set_interval_label(1, i + 1, vowel_data$vowel[i])  # +1 because first interval is pre-speech
+  tg$set_interval_text(1, i + 1, vowel_data$vowel[i])  # +1 because first interval is pre-speech
 }
 
 # Add word context to second tier
@@ -89,7 +81,7 @@ for (i in seq_len(nrow(vowel_data))) {
 }
 
 for (i in seq_len(nrow(vowel_data))) {
-  tg$set_interval_label(2, i + 1, vowel_data$word[i])
+  tg$set_interval_text(2, i + 1, vowel_data$word[i])
 }
 
 cat(sprintf("  ✓ Created TextGrid with %d vowel tokens\n", nrow(vowel_data)))
@@ -133,8 +125,8 @@ for (i in seq_len(nrow(vowel_data))) {
   
   # Extract vowel segment
   vowel_sound <- sound$extract_part(
-    start_time = start_time,
-    end_time = end_time,
+    from_time = start_time,
+    to_time = end_time,
     preserve_times = TRUE
   )
   
@@ -162,22 +154,22 @@ for (i in seq_len(nrow(vowel_data))) {
     f1 <- formants$get_value_at_time(
       formant_number = 1,
       time = abs_time,
-      unit = "Hertz",
-      interpolation = "Linear"
+      unit = "hertz",
+      interpolation = "linear"
     )
     
     f2 <- formants$get_value_at_time(
       formant_number = 2,
       time = abs_time,
-      unit = "Hertz",
-      interpolation = "Linear"
+      unit = "hertz",
+      interpolation = "linear"
     )
     
     f3 <- formants$get_value_at_time(
       formant_number = 3,
       time = abs_time,
-      unit = "Hertz",
-      interpolation = "Linear"
+      unit = "hertz",
+      interpolation = "linear"
     )
     
     # Store measurement
@@ -443,3 +435,5 @@ cat("  • inst/examples/02_voice_quality.R - Voice quality metrics\n")
 cat("  • inst/examples/05_complete_workflow.R - General acoustic analysis\n")
 cat(
   "  • inst/examples/07_comprehensive_phonetic_analysis.R - Integrated workflow\n\n")
+
+pladdrr_threads(old_threads)  # restore the previous setting

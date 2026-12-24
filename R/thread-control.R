@@ -1,5 +1,10 @@
 # Runtime control of multi-threaded Praat analyses
 
+# The n last passed to pladdrr_threads(); 0 = automatic. The C++ getter only
+# reports the effective cap, which cannot tell automatic from explicit.
+.thread_state <- new.env(parent = emptyenv())
+.thread_state$requested <- 0L
+
 #' Control multi-threading of Praat analyses
 #'
 #' Praat's compute kernels (pitch, formant, spectrogram, CPPS, ...) run
@@ -43,12 +48,14 @@
 #'     \item{max_threads}{Effective maximum concurrent threads.}
 #'     \item{min_elements_per_thread}{Minimum work per thread; 0 means each
 #'       analysis routine uses its own tuned threshold.}
+#'     \item{requested}{The \code{n} last set, 0 for automatic. Pass it back
+#'       to \code{pladdrr_threads()} to restore an earlier setting.}
 #'   }
 #'
 #' @examples
-#' pladdrr_threads()      # query current state
+#' old <- pladdrr_threads()$requested  # remember the current setting
 #' pladdrr_threads(1)     # single-threaded (e.g. inside mclapply workers)
-#' pladdrr_threads(0)     # back to automatic (all usable CPUs)
+#' pladdrr_threads(old)   # restore it
 #' @export
 pladdrr_threads <- function(n = NULL) {
   if (!is.null(n)) {
@@ -61,6 +68,7 @@ pladdrr_threads <- function(n = NULL) {
       max_threads = n,
       min_elements_per_thread = 0L
     )
+    .thread_state$requested <- n
   }
-  invisible(.pladdrr_get_threads_cpp())
+  invisible(c(.pladdrr_get_threads_cpp(), requested = .thread_state$requested))
 }

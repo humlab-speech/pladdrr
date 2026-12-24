@@ -130,7 +130,7 @@ pitch_cc = pm.praat.call(sound, "To Pitch (cc)",
 
 **R (speaker)** ✅:
 ```r
-library(speaker)
+library(pladdrr)
 
 sound <- read_sound("audio.wav")
 pitch <- extract_pitch(sound,

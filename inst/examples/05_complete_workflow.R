@@ -2,6 +2,7 @@
 # End-to-end example combining all speaker package capabilities
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # WORKFLOW 1: Single Speaker Analysis =========================================
@@ -457,3 +458,5 @@ analyze_vowel_space <- function(audio_files,
 #     plot_output = "vowel_space.pdf"
 #   )
 # }
+
+pladdrr_threads(old_threads)  # restore the previous setting

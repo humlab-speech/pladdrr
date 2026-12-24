@@ -19,6 +19,16 @@ test_that("pladdrr_threads(1) disables multithreading", {
   expect_equal(state$max_threads, 1L, tolerance = sqrt(.Machine$double.eps))
 })
 
+test_that("pladdrr_threads() reports a setting that can be restored", {
+  on.exit(pladdrr_threads(0))
+  for (n in c(0L, 1L, 3L)) {
+    pladdrr_threads(n)
+    old <- pladdrr_threads()$requested
+    pladdrr_threads(2)
+    expect_identical(pladdrr_threads(old)$requested, n)
+  }
+})
+
 test_that("pladdrr_threads(0) restores automatic (all-core) mode", {
   pladdrr_threads(1)
   state <- pladdrr_threads(0)

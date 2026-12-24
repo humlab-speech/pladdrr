@@ -4,6 +4,7 @@
 # This example shows how to use speaker for real-world phonetic research
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 cat(
@@ -31,12 +32,8 @@ cat(strrep("=", 80), "\n\n")
 
 # Create a 5-second test sound (440 Hz tone with amplitude modulation)
 cat("Creating synthetic speech-like audio...\n")
-sound <- Sound$create_simple(
-  xmin = 0,
-  xmax = 5,
-  sampling_frequency = 16000,
-  formula = "0.5 * sin(2*pi*440*x) * (1 + 0.3*sin(2*pi*5*x))"
-)
+t <- seq(0, 5, by = 1 / 16000)
+sound <- Sound$from_values(0.5 * sin(2*pi*440*t) * (1 + 0.3*sin(2*pi*5*t)), 16000)
 cat("  ✓ Created 5-second audio at 16 kHz\n")
 cat("  Duration:", sound$get_total_duration(), "seconds\n")
 cat("  Sample rate:", sound$get_sampling_frequency(), "Hz\n")
@@ -44,43 +41,38 @@ cat("  Number of channels:", sound$get_number_of_channels(), "\n\n")
 
 # Create a corresponding TextGrid with annotations
 cat("Creating TextGrid annotation...\n")
-tg <- TextGrid$create(
-  xmin = 0,
-  xmax = 5,
-  tier_names = c("words", "phones"),
-  point_tiers = c(FALSE, FALSE)  # Both are interval tiers
-)
+tg <- TextGrid$create(0, 5, "words phones")
 
 # Add word boundaries
 cat("  Adding word-level annotations...\n")
-tg$insert_boundary(tier_number = 1, time = 1.0)
-tg$insert_boundary(tier_number = 1, time = 2.5)
-tg$insert_boundary(tier_number = 1, time = 4.0)
+tg$insert_boundary(1, 1.0)
+tg$insert_boundary(1, 2.5)
+tg$insert_boundary(1, 4.0)
 
-tg$set_interval_label(tier_number = 1, interval_number = 1, label = "silence")
-tg$set_interval_label(tier_number = 1, interval_number = 2, label = "hello")
-tg$set_interval_label(tier_number = 1, interval_number = 3, label = "world")
-tg$set_interval_label(tier_number = 1, interval_number = 4, label = "silence")
+tg$set_interval_text(1, 1, "silence")
+tg$set_interval_text(1, 2, "hello")
+tg$set_interval_text(1, 3, "world")
+tg$set_interval_text(1, 4, "silence")
 
 # Add phone boundaries (more fine-grained)
 cat("  Adding phone-level annotations...\n")
-tg$insert_boundary(tier_number = 2, time = 1.0)
-tg$insert_boundary(tier_number = 2, time = 1.3)
-tg$insert_boundary(tier_number = 2, time = 1.7)
-tg$insert_boundary(tier_number = 2, time = 2.0)
-tg$insert_boundary(tier_number = 2, time = 2.5)
-tg$insert_boundary(tier_number = 2, time = 3.0)
-tg$insert_boundary(tier_number = 2, time = 3.5)
-tg$insert_boundary(tier_number = 2, time = 4.0)
+tg$insert_boundary(2, 1.0)
+tg$insert_boundary(2, 1.3)
+tg$insert_boundary(2, 1.7)
+tg$insert_boundary(2, 2.0)
+tg$insert_boundary(2, 2.5)
+tg$insert_boundary(2, 3.0)
+tg$insert_boundary(2, 3.5)
+tg$insert_boundary(2, 4.0)
 
-tg$set_interval_label(tier_number = 2, interval_number = 1, label = "")
-tg$set_interval_label(tier_number = 2, interval_number = 2, label = "h")
-tg$set_interval_label(tier_number = 2, interval_number = 3, label = "E")
-tg$set_interval_label(tier_number = 2, interval_number = 4, label = "l")
-tg$set_interval_label(tier_number = 2, interval_number = 5, label = "oU")
-tg$set_interval_label(tier_number = 2, interval_number = 6, label = "w")
-tg$set_interval_label(tier_number = 2, interval_number = 7, label = "3")
-tg$set_interval_label(tier_number = 2, interval_number = 8, label = "ld")
+tg$set_interval_text(2, 1, "")
+tg$set_interval_text(2, 2, "h")
+tg$set_interval_text(2, 3, "E")
+tg$set_interval_text(2, 4, "l")
+tg$set_interval_text(2, 5, "oU")
+tg$set_interval_text(2, 6, "w")
+tg$set_interval_text(2, 7, "3")
+tg$set_interval_text(2, 8, "ld")
 
 cat("  ✓ TextGrid created with 2 tiers\n")
 cat("  Words tier:", tg$get_number_of_intervals("words"), "intervals\n")
@@ -132,8 +124,8 @@ start_time <- tg$get_interval_start_time("words", interval_idx)
 end_time <- tg$get_interval_end_time("words", interval_idx)
 
 hello_sound <- sound$extract_part(
-  start_time = start_time,
-  end_time = end_time,
+  from_time = start_time,
+  to_time = end_time,
   preserve_times = FALSE
 )
 cat(
@@ -154,7 +146,7 @@ cat("  Duration preserved:", resampled_sound$get_total_duration(),
 cat("3c. Normalizing intensity\n")
 original_intensity <- sound$get_intensity_db()
 target_db <- 70.0
-sound_copy <- sound$copy()
+sound_copy <- sound$extract_part(0, sound$get_total_duration())
 sound_copy$scale_intensity(new_intensity_db = target_db)
 new_intensity <- sound_copy$get_intensity_db()
 cat(
@@ -164,7 +156,7 @@ cat("\n")
 
 # Apply pre-emphasis (high-pass filter for formant analysis)
 cat("3d. Applying pre-emphasis filter\n")
-pre_emphasized <- hello_sound$copy()
+pre_emphasized <- hello_sound$extract_part(0, hello_sound$get_total_duration())
 pre_emphasized$pre_emphasize(from_frequency = 50.0)
 cat("  ✓ Pre-emphasis applied (50 Hz cutoff)\n")
 cat("  This enhances high-frequency components for formant analysis\n\n")
@@ -184,7 +176,7 @@ phone_tier <- "phones"
 n_phones <- tg$get_number_of_intervals(phone_tier)
 
 for (i in 1:n_phones) {
-  label <- tg$get_interval_label(phone_tier, i)
+  label <- tg$get_interval_text(phone_tier, i)
   
   # Skip empty intervals
   if (label == "") next
@@ -204,7 +196,7 @@ for (i in 1:n_phones) {
     pitch_floor = 75,
     pitch_ceiling = 600
   )
-  mean_f0 <- pitch$get_mean(from_time = 0, to_time = 0, unit = "Hertz")
+  mean_f0 <- pitch$get_mean(from_time = 0, to_time = 0, unit = "hertz")
   
   # 2. Formants (vowel quality)
   if (grepl("[AEIU3O]", label)) {  # Vowels only
@@ -216,9 +208,9 @@ for (i in 1:n_phones) {
       pre_emphasis_from = 50
     )
     f1 <- formants$get_mean(formant_number = 1, from_time = 0, to_time = 0,
-      unit = "Hertz")
+      unit = "hertz")
     f2 <- formants$get_mean(formant_number = 2, from_time = 0, to_time = 0,
-      unit = "Hertz")
+      unit = "hertz")
   } else {
     f1 <- NA
     f2 <- NA
@@ -236,7 +228,7 @@ for (i in 1:n_phones) {
   # 4. Harmonicity (voice quality)
   harmonicity <- segment$to_harmonicity_ac(
     time_step = 0.01,
-    minimum_pitch = 75,
+    min_pitch = 75,
     silence_threshold = 0.1,
     periods_per_window = 1.0
   )
@@ -366,44 +358,48 @@ if (!is.na(vowel_interval)) {
     window_length = 0.025,
     pre_emphasis_from = 50
   )
-  f1_burg <- formants_burg$get_mean(1, 0, 0, "Hertz")
-  f2_burg <- formants_burg$get_mean(2, 0, 0, "Hertz")
+  f1_burg <- formants_burg$get_mean(1, 0, 0, "hertz")
+  f2_burg <- formants_burg$get_mean(2, 0, 0, "hertz")
   
   cat(sprintf("  Burg algorithm: F1=%.0f Hz, F2=%.0f Hz\n", f1_burg, f2_burg))
   
   # Method 2: Keep-all method (more robust for tracking)
-  formants_keepall <- vowel_sound$to_formant_keep_all(
+  formants_keepall <- vowel_sound$to_formant_keepall(
     time_step = 0.01,
-    max_number_of_formants = 5,
-    maximum_formant = 5500,
+    max_formants = 5,
+    max_frequency = 5500,
     window_length = 0.025,
     pre_emphasis_from = 50
   )
-  f1_keepall <- formants_keepall$get_mean(1, 0, 0, "Hertz")
-  f2_keepall <- formants_keepall$get_mean(2, 0, 0, "Hertz")
+  f1_keepall <- formants_keepall$get_mean(1, 0, 0, "hertz")
+  f2_keepall <- formants_keepall$get_mean(2, 0, 0, "hertz")
   
   cat(
     sprintf("  Keep-all method: F1=%.0f Hz, F2=%.0f Hz\n", f1_keepall,
       f2_keepall))
   
   # Method 3: Optimized tracking with formant ceiling
-  formants_tracked <- formants_keepall$track(
-    n_tracks = 5,
-    ref_f1 = 500,
-    ref_f2 = 1500,
-    ref_f3 = 2500,
-    ref_f4 = 3500,
-    ref_f5 = 4500,
-    frequency_cost = 1.0,
-    bandwidth_cost = 1.0,
-    transition_cost = 1.0
-  )
-  f1_tracked <- formants_tracked$get_mean(1, 0, 0, "Hertz")
-  f2_tracked <- formants_tracked$get_mean(2, 0, 0, "Hertz")
-  
-  cat(
-    sprintf("  Tracked (optimized): F1=%.0f Hz, F2=%.0f Hz\n", f1_tracked,
-      f2_tracked))
+  # Tracking needs at least number_of_tracks formants in every frame, which
+  # a synthetic tone does not guarantee
+  tryCatch({
+    formants_tracked <- formants_keepall$track(
+      number_of_tracks = 3,
+      ref_f1 = 500,
+      ref_f2 = 1500,
+      ref_f3 = 2500,
+      ref_f4 = 3500,
+      ref_f5 = 4500,
+      frequency_cost = 1.0,
+      bandwidth_cost = 1.0,
+      transition_cost = 1.0
+    )
+    f1_tracked <- formants_tracked$get_mean(1, 0, 0, "hertz")
+    f2_tracked <- formants_tracked$get_mean(2, 0, 0, "hertz")
+    
+    cat(
+      sprintf("  Tracked (optimized): F1=%.0f Hz, F2=%.0f Hz\n", f1_tracked,
+        f2_tracked))
+  }, error = function(e) cat("  Tracking skipped:", conditionMessage(e), "\n"))
   cat("\n")
 }
 
@@ -466,3 +462,5 @@ cat("For more examples, see:\n")
 cat("  • inst/examples/06_textgrid_analysis.R - TextGrid-focused operations\n")
 cat("  • inst/examples/05_complete_workflow.R - End-to-end acoustic analysis\n")
 cat("  • inst/examples/02_voice_quality.R - Voice quality metrics\n\n")
+
+pladdrr_threads(old_threads)  # restore the previous setting

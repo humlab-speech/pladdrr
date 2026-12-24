@@ -20,6 +20,8 @@ Invisibly, a list describing the current state:
     \item{max_threads}{Effective maximum concurrent threads.}
     \item{min_elements_per_thread}{Minimum work per thread; 0 means each
       analysis routine uses its own tuned threshold.}
+    \item{requested}{The \code{n} last set, 0 for automatic. Pass it back
+      to \code{pladdrr_threads()} to restore an earlier setting.}
   }
 }
 \description{
@@ -54,7 +56,7 @@ Threading never changes results: threads partition analysis frames and each
 frame is computed exactly as in single-threaded mode.
 }
 \examples{
-pladdrr_threads()      # query current state
+old <- pladdrr_threads()$requested  # remember the current setting
 pladdrr_threads(1)     # single-threaded (e.g. inside mclapply workers)
-pladdrr_threads(0)     # back to automatic (all usable CPUs)
+pladdrr_threads(old)   # restore it
 }

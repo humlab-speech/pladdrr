@@ -2,6 +2,7 @@
 # R implementation to replace praat_voice_report_memory.py
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # NOTE: This example shows the INTENDED API for voice quality analysis.
@@ -341,3 +342,5 @@ plot_voice_profile <- function(audio_file,
 
 # Note: Full voice_report() with jitter, shimmer, and HNR will be implemented
 # in Phase 2.5. The functions shown above provide the intended API.
+
+pladdrr_threads(old_threads)  # restore the previous setting

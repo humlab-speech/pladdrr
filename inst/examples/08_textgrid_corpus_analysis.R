@@ -3,6 +3,7 @@
 # Uses real benchmark data from inst/extdata/
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 cat(
@@ -27,7 +28,7 @@ cat(strrep("=", 80), "\n\n")
 
 # Use the 1-minute benchmark file (smaller than 10-min or 30-min versions)
 tg_file <- system.file("extdata", "benchmarkdata1min.TextGrid",
-  package = "speaker")
+  package = "pladdrr")
 
 if (!file.exists(tg_file)) {
   cat("ERROR: Benchmark TextGrid file not found.\n")
@@ -36,22 +37,17 @@ if (!file.exists(tg_file)) {
   cat("Falling back to synthetic data demonstration...\n\n")
   
   # Create synthetic data for demonstration
-  tg <- TextGrid$create(
-    xmin = 0,
-    xmax = 60,
-    tier_names = c("utterances", "words", "phones"),
-    point_tiers = c(FALSE, FALSE, FALSE)
-  )
+  tg <- TextGrid$create(0, 60, "utterances words phones")
   
   # Add some sample annotations
   tg$insert_boundary(1, 10)
   tg$insert_boundary(1, 25)
   tg$insert_boundary(1, 45)
   
-  tg$set_interval_label(1, 1, "silence")
-  tg$set_interval_label(1, 2, "This is a test utterance")
-  tg$set_interval_label(1, 3, "Another utterance here")
-  tg$set_interval_label(1, 4, "silence")
+  tg$set_interval_text(1, 1, "silence")
+  tg$set_interval_text(1, 2, "This is a test utterance")
+  tg$set_interval_text(1, 3, "Another utterance here")
+  tg$set_interval_text(1, 4, "silence")
   
   n_intervals_total <- tg$get_number_of_intervals(1)
   
@@ -133,7 +129,7 @@ cat(strrep("=", 80), "\n\n")
 
 # Analyze each interval tier
 interval_tiers <- which(
-  vapply(tier_info, function(x) x$is_interval, numeric(1)))
+  vapply(tier_info, function(x) x$is_interval, logical(1)))
 
 if (length(interval_tiers) > 0) {
   cat(sprintf("Analyzing %d interval tier(s):\n\n", length(interval_tiers)))
@@ -161,7 +157,7 @@ if (length(interval_tiers) > 0) {
       start <- tg$get_interval_start_time(tier_idx, interval_num)
       end <- tg$get_interval_end_time(tier_idx, interval_num)
       durations[i] <- end - start
-      labels[i] <- tg$get_interval_label(tier_idx, interval_num)
+      labels[i] <- tg$get_interval_text(tier_idx, interval_num)
     }
     
     # Separate empty vs. labeled intervals
@@ -235,7 +231,7 @@ if (length(interval_tiers) > 0) {
   
   all_labels <- character(length(sample_indices))
   for (i in seq_along(sample_indices)) {
-    all_labels[i] <- tg$get_interval_label(tier_idx, sample_indices[i])
+    all_labels[i] <- tg$get_interval_text(tier_idx, sample_indices[i])
   }
   
   # Statistics
@@ -291,7 +287,7 @@ if (length(interval_tiers) > 0) {
     labeled_count <- 0
     
     for (i in sample_indices) {
-      label <- tg$get_interval_label(tier_idx, i)
+      label <- tg$get_interval_text(tier_idx, i)
       if (nchar(trimws(label)) > 0) {
         start <- tg$get_interval_start_time(tier_idx, i)
         end <- tg$get_interval_end_time(tier_idx, i)
@@ -376,7 +372,7 @@ if (length(interval_tiers) > 0) {
   
   start_time <- Sys.time()
   for (i in query_indices) {
-    label <- tg$get_interval_label(tier_idx, i)
+    label <- tg$get_interval_text(tier_idx, i)
   }
   query_time <- as.numeric(difftime(Sys.time(), start_time, units = "secs"))
   
@@ -446,3 +442,5 @@ cat("For related examples, see:\n")
 cat("  • inst/examples/06_textgrid_analysis.R - Basic TextGrid operations\n")
 cat(
   "  • inst/examples/07_comprehensive_phonetic_analysis.R - Integrated analysis\n\n")
+
+pladdrr_threads(old_threads)  # restore the previous setting

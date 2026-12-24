@@ -3,6 +3,7 @@
 #  praat_intensity.py
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # Example 1: Basic Pitch Extraction ==========================================
@@ -295,3 +296,5 @@ vowel_space_analysis <- function(audio_file,
 
 # Note: All examples above directly replace Python Parselmouth code
 # with pure R implementations using the speaker package.
+
+pladdrr_threads(old_threads)  # restore the previous setting

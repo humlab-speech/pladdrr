@@ -4,6 +4,7 @@
 # Praat Replication Gap Analysis
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # ============================================================================
@@ -15,7 +16,7 @@ cat("=====================================\n\n")
 
 # Read existing TextGrid (using the 1-minute benchmark file)
 tg_path <- system.file("extdata", "benchmarkdata1min.TextGrid",
-  package = "speaker")
+  package = "pladdrr")
 if (tg_path == "") {
   stop("Benchmark TextGrid not found in package")
 }
@@ -332,7 +333,7 @@ tg_prosody$insert_point("tones", 2.0, "B")   # Bottom (phrase final)
 
 cat("INTSINT annotation:\n")
 tones_df <- tg_prosody$as_data_frame(tiers = "tones")
-print(tones_df[, c("time", "label")])
+print(tones_df[, c("start_time", "label")])
 
 # Example 3: Automatic Segmentation Editing (superassp use case)
 cat("\nExample 3: Batch Annotation Editing\n")
@@ -383,3 +384,5 @@ cat("    - MOMEL/INTSINT annotation (reindeer)\n")
 cat("    - Batch annotation editing (superassp)\n")
 cat("\nThese capabilities address the CRITICAL gaps identified in:\n")
 cat("PRAAT_REPLICATION_GAP_ANALYSIS.md\n")
+
+pladdrr_threads(old_threads)  # restore the previous setting

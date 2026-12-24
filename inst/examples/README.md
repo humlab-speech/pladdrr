@@ -26,7 +26,7 @@ This directory contains example R scripts demonstrating how to use the `speaker`
 ### Basic Phonetic Analysis (Currently Available ✅)
 
 ```r
-library(speaker)
+library(pladdrr)
 source("inst/examples/01_basic_analysis.R")
 
 # Analyze a speech file
@@ -157,7 +157,7 @@ sound = pm.Sound("audio.wav")
 
 **R (speaker)**: ✅
 ```r
-library(speaker)
+library(pladdrr)
 sound <- read_sound("audio.wav")
 ```
 
@@ -366,7 +366,7 @@ print(s_analysis$spectral_mean_hz)
 ## Getting Help
 
 - **Function documentation**: `?extract_pitch`, `?extract_formants`, etc.
-- **Vignette**: `vignette("getting-started", package = "speaker")`
+- **Vignette**: `vignette("getting-started", package = "pladdrr")`
 - **Examples**: Source files in this directory
 - **Mapping guide**: See `PYTHON_TO_R_MAPPING.md`
 

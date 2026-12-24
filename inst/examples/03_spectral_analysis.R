@@ -2,6 +2,7 @@
 # R implementation to replace praat_spectral_moments.py
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # NOTE: This example shows the INTENDED API for spectral analysis.
@@ -335,3 +336,5 @@ estimate_spectral_tilt <- function(audio_file,
 # Note: Full spectral_moments() function will be implemented in Phase 2.5
 # with proper spectrogram and spectrum extraction.
 # The approximations above use formants as a proxy for spectral characteristics.
+
+pladdrr_threads(old_threads)  # restore the previous setting

@@ -4,6 +4,7 @@
 #' for WAV files of different sizes.
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 benchmark_native_io <- function(file_path, n_iterations = 100) {
@@ -52,3 +53,5 @@ if (interactive()) {
     results <- benchmark_native_io(wav_file, n_iterations = 100)
   }
 }
+
+pladdrr_threads(old_threads)  # restore the previous setting

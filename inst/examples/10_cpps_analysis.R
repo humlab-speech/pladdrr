@@ -13,6 +13,7 @@
 # 4. Interpreting CPPS values for voice quality
 
 library(pladdrr)
+old_threads <- pladdrr_threads()$requested
 pladdrr_threads(2)  # use at most 2 threads
 
 # Load test sound (should be voiced speech, ideally 3+ seconds)
@@ -247,3 +248,5 @@ cat("✓ Example completed successfully!\n")
 # ?PowerCepstrogram
 # ?Sound
 # ============================================================================
+
+pladdrr_threads(old_threads)  # restore the previous setting
