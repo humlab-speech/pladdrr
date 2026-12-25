@@ -100,7 +100,7 @@ moments <- get_spectral_moments_batch(spectrogram, power = 2.0)
 4. Return `List::create(Named("col1") = vec1, ...)`. If returning a **new Praat object**, wrap it with `make_praat_xptr()` / `make_praat_xptr_from_auto()` from `src/praat_xptr_utils.h` — NEVER construct `XPtr<T>(ptr, deleter)` with a lambda: the lambda silently binds Rcpp's `bool set_delete_finalizer` overload, so the object is freed with `delete` instead of Praat's `forget()` (the v4.9.6 finalizer bug)
 5. Run `Rcpp::compileAttributes(".")` to regenerate `src/RcppExports.cpp`
 6. **After `compileAttributes`:** verify `src/RcppExports.cpp` has `extern const R_CallMethodDef CallEntries[]` (NOT `static`) — `compileAttributes` resets it to `static`, which breaks the `module_init.cpp` link. Fix if needed before building.
-7. Add R wrapper in `R/batch-queries.R` + entry in `NAMESPACE`
+7. Add R wrapper in `R/batch-queries.R` + entry in `NAMESPACE`. Call the export by symbol, `.my_batch_fn()` or `` .Call(`_pladdrr_...`) ``, never by name string (pitfall 17)
 8. Add delegating method to the object's `R/*-wrapper.R`
 
 ### Step 4 — Numerical traps in Praat DSP

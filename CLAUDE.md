@@ -67,6 +67,7 @@ paragraph.
 - Sound R6 lazy fields (`duration`, `nx`, `dx`) return empty — use methods (`$get_total_duration()`)
 - `to_point_process_direct()` arg order: `(sound, pitch_floor, pitch_ceiling, time_step=0, max_period_factor, max_amplitude_factor)`
 - `get_jitter_shimmer_batch()` returns all 6 shimmer metrics in one C++ call
+- DLL takes registered symbols only: load modules with `get_module("x_module")` (`pladdrr:::` outside the package), not `Rcpp::Module()` by name; `` .Call(`_pladdrr_fn`) ``, never `.Call("_pladdrr_fn")`
 
 ## CPPS parameter defaults
 

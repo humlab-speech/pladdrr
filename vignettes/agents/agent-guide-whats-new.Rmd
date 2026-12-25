@@ -4,6 +4,11 @@ title: "Agent Guide: What's New"
 
 Part of the [Agent Guide](agent-guide.html). Release-by-release notes; the full archive is in [version history](history.html).
 
+- **Development (2026-12) — registered symbols only:**
+  - The DLL sets `R_useDynamicSymbols(FALSE)` and `R_forceSymbols(TRUE)`, as R-devel's native-registration check requires.
+  - **Modules:** load with `get_module("sound_module")` (from outside the package, `pladdrr:::get_module()`). `Rcpp::Module("sound_module", PACKAGE = "pladdrr")` now fails with `no such symbol _rcpp_module_boot_sound_module`.
+  - **Native calls:** pass the symbol object, `` .Call(`_pladdrr_name`, ...) ``. A name string, `.Call("_pladdrr_name", ...)`, no longer resolves. See pitfall 17 in the [pitfalls guide](agent-guide-pitfalls.html).
+
 - **Development (2026-11) — module/export deduplication (branch `refactor/dedupe-module-exports`):**
   - **Single implementation of instance getters.** Formant (15), Spectrogram (7), Spectrum (4), Sound (7), Table (15), PowerCepstrum `get_peak_prominence` and DurationTier `save` now live only in their Rcpp module class; R calls `.self$.cpp$x()`. The duplicate `Rcpp::export` copies were deleted. This **supersedes the v4.9.18 "Phase 3 dispatch migration" below**, which moved these calls the other way.
   - **Behaviour:** module getters raise clean R errors on Praat failure; non-finite times give `NA`; Table statistics (`get_mean`, `get_stdev`, ...) on the module now error on an out-of-range column instead of returning `NA`; `RPowerCepstrum$get_peak_prominence` takes the R6 string arguments and treats `qmax == 0` as the cepstrum end.
