@@ -537,67 +537,7 @@ table in <code>module_init.cpp</code> merges <code>CallEntries</code> +
 <code>ModuleEntries</code> into one <code>R_registerRoutines</code>
 call. <code>R_registerRoutines</code> REPLACES previous registrations,
 so both must be in a single call.</p>
-<hr>
 </div>
-</div>
-<div class="section level2">
-<h2 id="manuscript-alignment-paperpaper-md">Manuscript alignment (<code>paper/paper.md</code>)<a class="anchor" aria-label="anchor" href="#manuscript-alignment-paperpaper-md"></a>
-</h2>
-<p>The JOSS manuscript carries figures that drift. Last reconciled
-2026-11-11 against version 5.1.1: the manuscript now carries the
-package-side figures below, except the concordance statistic, which this
-repository cannot recompute. Re-check before each submission.</p>
-<table class="table">
-<colgroup>
-<col width="35%">
-<col width="29%">
-<col width="35%">
-</colgroup>
-<thead><tr class="header">
-<th>Manuscript says</th>
-<th>Package says</th>
-<th>Source of truth</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>38 Praat modules</td>
-<td>39 (<code>DESCRIPTION</code> Description; 39 files in
-<code>src/modules/</code>)</td>
-<td><code>ls src/modules/*.cpp \| wc -l</code></td>
-</tr>
-<tr class="even">
-<td>“version 5.0.5” (twice)</td>
-<td>5.1.1</td>
-<td><code>DESCRIPTION</code></td>
-</tr>
-<tr class="odd">
-<td>1401 tests</td>
-<td>1587 <code>test_that()</code> blocks (2026-11-25)</td>
-<td>count lines matching <code>^\s*test_that\(</code> in
-<code>tests/testthat/*.R</code> (the manuscript’s counting unit is not
-stated; use one unit)</td>
-</tr>
-<tr class="even">
-<td>82% coverage</td>
-<td>93.8% (pkgcheck’s covr run, macOS aarch64, 2026-11-12;
-<code>pkgcheck.log</code> is from 5.0.5 and stale)</td>
-<td>rerun <code>covr</code> (see the covr FLIBS note in project
-memory)</td>
-</tr>
-<tr class="odd">
-<td>CCC 0.9959 and 1.00</td>
-<td>
-<code>faithfulness-report.Rmd</code> is the live registry: routine
-count, pass status and tolerances per row</td>
-<td>regenerate with the registry runner</td>
-</tr>
-</tbody>
-</table>
-<p>Statements in the manuscript that hold and that these documents
-depend on: wrapper objects are plain lists with an external pointer and
-a shared per-class method environment; the interpreter is the only R6
-class; SIMD and threading are gated on output identical to the scalar
-reference; parity with Praat outranks speed.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

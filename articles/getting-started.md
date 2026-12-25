@@ -22,6 +22,7 @@ install.packages("pladdrr", type = "source")
 library(pladdrr)
 #> pladdrr: direct access to Praat's core algorithms from R.
 #> See ?pladdrr for an overview, or citation("pladdrr") for citation details.
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 ## Creating and Loading Sounds
@@ -452,9 +453,9 @@ packageVersion("pladdrr")
 citation("pladdrr")
 #> To cite pladdrr in publications use:
 #> 
-#>   Nylén, Fredrik, Skotare, Tomas & von Boer, Johan (2026). pladdrr:
-#>   Direct Access to the Core Algorithms of Praat. R package version
-#>   5.2.0. https://doi.org/10.5281/zenodo.21884217
+#>   Nylén, Fredrik (2026). pladdrr: Direct Access to the Core Algorithms
+#>   of Praat. R package version 5.2.0.
+#>   https://doi.org/10.5281/zenodo.21884217
 #> 
 #>   Boersma, Paul & Weenink, David (2024). Praat: doing phonetics by
 #>   computer [Computer program]. Version 6.4.47, retrieved from

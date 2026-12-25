@@ -22,6 +22,7 @@ sound = Read from file: "audio.wav"
 library(pladdrr)
 #> pladdrr: direct access to Praat's core algorithms from R.
 #> See ?pladdrr for an overview, or citation("pladdrr") for citation details.
+pladdrr_threads(2)  # use at most 2 threads
 sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
 ```
 

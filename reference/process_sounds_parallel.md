@@ -58,6 +58,6 @@ results <- process_sounds_parallel(sounds, function(s) {
   pitch <- s$to_pitch()
   pitch$get_mean(0, 0, "hertz")
 }, n_cores = 2)
-#> Processing 2 sounds using 2 cores (2 thread(s)/worker)
+#> Processing 2 sounds using 2 cores (1 thread(s)/worker)
 # }
 ```

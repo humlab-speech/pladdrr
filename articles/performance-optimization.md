@@ -73,6 +73,7 @@ maintain
 library(pladdrr)
 #> pladdrr: direct access to Praat's core algorithms from R.
 #> See ?pladdrr for an overview, or citation("pladdrr") for citation details.
+pladdrr_threads(2)  # use at most 2 threads
 
 wav_file <- system.file("extdata", "test.flac", package = "pladdrr")
 
@@ -292,7 +293,7 @@ system.time({
   max_f0 <- pitch$get_maximum(0, 0, "hertz")
 })
 #>    user  system elapsed 
-#>   0.009   0.000   0.004
+#>   0.008   0.000   0.005
 # measure on your own data
 
 # Tier 2: Direct API
@@ -301,7 +302,7 @@ system.time({
   stats <- get_pitch_stats_direct(pitch_ptr)
 })
 #>    user  system elapsed 
-#>   0.008   0.000   0.003
+#>   0.008   0.000   0.004
 # fewer crossings; measure on your own data
 ```
 
@@ -319,7 +320,7 @@ system.time({
   pitches <- lapply(sounds, function(s) s$to_pitch())
 })
 #>    user  system elapsed 
-#>   0.036   0.000   0.017
+#>   0.033   0.001   0.022
 # measure on your own data
 
 # Tier 3: Batch
@@ -328,16 +329,16 @@ system.time({
   pitches <- sound_to_pitch_batch(sounds)
 })
 #>    user  system elapsed 
-#>   0.035   0.001   0.017
+#>   0.029   0.003   0.020
 # scales with cores; measure on your own data
 
 # Tier 3: Parallel (2 cores)
 system.time({
   pitches <- extract_pitch_parallel(files, n_cores = 2)
 })
-#> Processing 4 files using 2 cores (2 thread(s)/worker)
+#> Processing 4 files using 2 cores (1 thread(s)/worker)
 #>    user  system elapsed 
-#>   0.157   0.167   0.303
+#>   0.091   0.095   0.317
 # includes file I/O; measure on your own data
 ```
 
@@ -355,7 +356,7 @@ system.time({
   }, numeric(1))
 })
 #>    user  system elapsed 
-#>   0.013   0.000   0.013
+#>   0.016   0.001   0.018
 # one R->C crossing per time point
 
 # Tier 3: Vectorized
@@ -446,12 +447,12 @@ benchmark_results <- benchmark_parallel(
 #> Testing with 1 core(s)...
 #> Using single core (set n_cores > 1 for parallel processing)
 #> Testing with 2 core(s)...
-#> Processing 4 files using 2 cores (2 thread(s)/worker)
+#> Processing 4 files using 2 cores (1 thread(s)/worker)
 
 print(benchmark_results)
-#>   cores   time_sec   speedup
-#> 1     1 0.02112794 1.0000000
-#> 2     2 0.03292799 0.6416407
+#>   cores   time_sec  speedup
+#> 1     1 0.02388000 1.000000
+#> 2     2 0.03757453 0.635537
 # Inspect the returned table to see where returns diminish on your machine
 ```
 
@@ -480,7 +481,7 @@ analyze_files_parallel(files, function(sound) {
     get_formants_at_times(f, analysis_times)
   })
 }, n_cores = 2)
-#> Processing 4 files using 2 cores (2 thread(s)/worker)
+#> Processing 4 files using 2 cores (1 thread(s)/worker)
 #> [[1]]
 #> [[1]][[1]]
 #> [[1]][[1]]$F1

@@ -12,6 +12,7 @@ workload.
 library(pladdrr)
 #> pladdrr: direct access to Praat's core algorithms from R.
 #> See ?pladdrr for an overview, or citation("pladdrr") for citation details.
+pladdrr_threads(2)  # use at most 2 threads
 ```
 
 ## What is SIMD?
@@ -512,59 +513,13 @@ Beyond SIMD, pladdrr provides a set of **advanced APIs** for batch
 processing workflows that would otherwise cross the R/C++ boundary once
 per query.
 
-### Batch Statistics API
-
-When calculating statistics over multiple time intervals, use batch
-functions instead of repeated R method calls:
-
-``` r
-# Create pitch object
-sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
-pitch <- sound$to_pitch_cc()
-
-# Define 100 time intervals covering the file's duration
-# (adjust the upper bound to your own recording's length)
-from_times <- seq(0, sound$get_total_duration() - 0.1, length.out = 100)
-to_times <- from_times + 0.1
-metrics <- c("min", "max", "mean", "stdev", "q25", "q75")
-
-# Individual R method calls (100 * 6 = 600 R<->C++ boundary crossings)
-for (i in 1:100) {
-  min_val <- pitch$get_minimum(from_times[i], to_times[i], "hertz")
-  max_val <- pitch$get_maximum(from_times[i], to_times[i], "hertz")
-  # ... etc
-}
-
-# Single C++ call (1 boundary crossing); pitch_get_statistics_batch()
-# is an internal function, accessed with the ::: operator
-stats_matrix <- pladdrr:::pitch_get_statistics_batch(
-  pitch$.xptr,
-  from_times,
-  to_times,
-  metrics,
-  unit = 0L  # Hertz
-)
-# Returns: 100 x 6 matrix with all statistics
-```
-
-Similar functions exist for Intensity:
-
-``` r
-intensity <- sound$to_intensity()
-intensity_stats <- pladdrr:::intensity_get_statistics_batch(
-  intensity$.xptr,
-  from_times,
-  to_times,
-  c("min", "max", "mean"),
-  averaging_method = 1L  # Energy averaging
-)
-```
-
 ### Fast CPPS API
 
 For AVQI and voice quality analysis, use the fast CPPS functions:
 
 ``` r
+sound <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
+
 # R6 method dispatch
 cpps_standard <- {
   pcep <- sound$to_powercepstrogram(60, 0.002, 5000, 50)
@@ -584,29 +539,14 @@ cpps_fast <- calculate_cpps_fast(
 
 ### Adaptive Pitch Range (for VUV analysis)
 
-For two-pass pitch analysis, get quartiles and adaptive range in a
-single call:
+For two-pass pitch analysis, a single call estimates the range and
+re-extracts pitch with it:
 
 ``` r
-# Create initial pitch estimate
-pitch <- sound$to_pitch_cc(pitch_floor = 50, pitch_ceiling = 800)
-
-# Get Q1, Q3, and adaptive range in one call
-# pitch_get_adaptive_range() is an internal function, accessed with :::
-adaptive <- pladdrr:::pitch_get_adaptive_range(
-  pitch$.xptr,
-  from_time = 0,
-  to_time = 0,  # 0 = full duration
-  q1_factor = 0.75,
-  q3_factor = 1.5
-)
-# Returns: list(q1, q3, min_pitch, max_pitch)
-
-# Second pass with refined range
-pitch2 <- sound$to_pitch_cc(
-  pitch_floor = adaptive$min_pitch,
-  pitch_ceiling = adaptive$max_pitch
-)
+adaptive <- two_pass_adaptive_pitch(sound)
+pitch2 <- Pitch(.xptr = adaptive$pitch)
+c(adaptive$min_pitch, adaptive$max_pitch)
+#> [1] 330.0076 660.0154
 ```
 
 ### XPtr Window Functions (RcppXPtrUtils)
@@ -653,10 +593,8 @@ clipped <- apply_transform_xptr(sound, soft_clip)
 
 | API | Use When |
 |----|----|
-| `pitch_get_statistics_batch()` | \>10 intervals, multiple metrics |
-| `intensity_get_statistics_batch()` | \>10 intervals, multiple metrics |
 | [`calculate_cpps_fast()`](https://humlab-speech.github.io/pladdrr/reference/calculate_cpps_fast.md) | AVQI, voice quality analysis |
-| `pitch_get_adaptive_range()` | Two-pass pitch analysis |
+| [`two_pass_adaptive_pitch()`](https://humlab-speech.github.io/pladdrr/reference/two_pass_adaptive_pitch.md) | Two-pass pitch analysis |
 | [`apply_window_xptr()`](https://humlab-speech.github.io/pladdrr/reference/apply_window_xptr.md) | Custom windowing on large files |
 | [`apply_transform_xptr()`](https://humlab-speech.github.io/pladdrr/reference/apply_transform_xptr.md) | Custom DSP on large files |
 
@@ -696,19 +634,19 @@ sessionInfo()
 #> [1] RcppXPtrUtils_0.1.3 pladdrr_5.2.0      
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] gtable_0.3.6        jsonlite_2.0.0      dplyr_1.2.1        
+#>  [1] gtable_0.3.6        jsonlite_2.1.0      dplyr_1.2.1        
 #>  [4] compiler_4.6.2      tidyselect_1.2.1    Rcpp_1.1.2         
-#>  [7] jquerylib_0.1.4     systemfonts_1.3.4   scales_1.4.0       
+#>  [7] jquerylib_0.1.4     systemfonts_1.3.6   scales_1.4.0       
 #> [10] textshaping_1.1.0   yaml_2.3.12         fastmap_1.2.0      
-#> [13] ggplot2_4.0.4       R6_2.6.1            generics_0.1.4     
-#> [16] knitr_1.52          tibble_3.3.1        desc_1.4.3         
+#> [13] ggplot2_4.0.5       R6_2.6.1            generics_0.1.4     
+#> [16] knitr_1.53          tibble_3.3.1        desc_1.4.3         
 #> [19] bslib_0.12.0        pillar_1.11.1       RColorBrewer_1.1-3 
-#> [22] rlang_1.3.0         cachem_1.1.0        xfun_0.62          
-#> [25] fs_2.1.0            sass_0.5.0          S7_1.0.0           
+#> [22] rlang_1.3.0         cachem_1.1.0        xfun_0.64          
+#> [25] fs_2.1.0            sass_0.5.0          S7_1.0.1           
 #> [28] otel_0.3.0          cli_3.6.6           pkgdown_2.2.1      
 #> [31] magrittr_2.0.5      digest_0.6.39       grid_4.6.2         
-#> [34] lifecycle_1.0.5     vctrs_0.7.3         evaluate_1.0.5     
+#> [34] lifecycle_1.0.5     vctrs_0.7.4         evaluate_1.0.5     
 #> [37] glue_1.8.1          data.table_1.18.6.1 farver_2.1.2       
-#> [40] codetools_0.2-20    ragg_1.5.2          rmarkdown_2.32     
+#> [40] codetools_0.2-20    ragg_1.6.0          rmarkdown_2.33     
 #> [43] tools_4.6.2         pkgconfig_2.0.3     htmltools_0.5.9
 ```

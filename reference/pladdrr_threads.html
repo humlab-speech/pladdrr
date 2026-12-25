@@ -120,6 +120,10 @@ process may use). An explicit <code>n</code> always wins over the automatic coun
 <dd><p>Minimum work per thread; 0 means each
       analysis routine uses its own tuned threshold.</p></dd>
 
+    <dt>requested</dt>
+<dd><p>The <code>n</code> last set, 0 for automatic. Pass it back
+      to <code>pladdrr_threads()</code> to restore an earlier setting.</p></dd>
+
 
 </dl></div>
     <div class="section level2">
@@ -150,9 +154,9 @@ frame is computed exactly as in single-threaded mode.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">pladdrr_threads</span><span class="op">(</span><span class="op">)</span>      <span class="co"># query current state</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu">pladdrr_threads</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">requested</span>  <span class="co"># remember the current setting</span></span></span>
 <span class="r-in"><span><span class="fu">pladdrr_threads</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>     <span class="co"># single-threaded (e.g. inside mclapply workers)</span></span></span>
-<span class="r-in"><span><span class="fu">pladdrr_threads</span><span class="op">(</span><span class="fl">0</span><span class="op">)</span>     <span class="co"># back to automatic (all usable CPUs)</span></span></span>
+<span class="r-in"><span><span class="fu">pladdrr_threads</span><span class="op">(</span><span class="va">old</span><span class="op">)</span>   <span class="co"># restore it</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

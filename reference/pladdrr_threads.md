@@ -41,6 +41,11 @@ Invisibly, a list describing the current state:
   Minimum work per thread; 0 means each analysis routine uses its own
   tuned threshold.
 
+- requested:
+
+  The `n` last set, 0 for automatic. Pass it back to `pladdrr_threads()`
+  to restore an earlier setting.
+
 ## Details
 
 "Every CPU the process may use" is narrower than the machine's core
@@ -72,7 +77,7 @@ each frame is computed exactly as in single-threaded mode.
 ## Examples
 
 ``` r
-pladdrr_threads()      # query current state
+old <- pladdrr_threads()$requested  # remember the current setting
 pladdrr_threads(1)     # single-threaded (e.g. inside mclapply workers)
-pladdrr_threads(0)     # back to automatic (all usable CPUs)
+pladdrr_threads(old)   # restore it
 ```

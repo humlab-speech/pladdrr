@@ -141,17 +141,151 @@ Authors:
 
 Other contributors:
 
-- Paul Boersma (Author of the bundled Praat sources in
-  src/praat.github.io) \[copyright holder\]
+- Paul Boersma (Praat) \[contributor, copyright holder\]
 
-- David Weenink (Author of the bundled Praat sources in
-  src/praat.github.io) \[copyright holder\]
+- David Weenink (Praat) \[contributor, copyright holder\]
 
-- Max-Planck-Society (Copyright holder of the bundled pocketfft headers
-  in src/pocketfft) \[copyright holder\]
+- Erez Volk (Praat sources) \[contributor, copyright holder\]
 
-- Xiph.Org Foundation (Copyright holder of the bundled libFLAC,
-  Vorbis/Ogg and Opusfile sources) \[copyright holder\]
+- Tom Naughton (Praat sources) \[contributor, copyright holder\]
 
-- Free Software Foundation (Copyright holder of the GNU Scientific
-  Library, linked but not bundled) \[copyright holder\]
+- Hansjoerg Mixdorff (Praat sources) \[contributor, copyright holder\]
+
+- The R Core Team (Code from R used in Praat) \[contributor, copyright
+  holder\]
+
+- Ross Ihaka (Code from R used in Praat) \[contributor, copyright
+  holder\]
+
+- Royal Statistical Society (Algorithm AS 70 in Praat) \[copyright
+  holder\]
+
+- Makoto Matsumoto (Mersenne Twister in Praat) \[contributor, copyright
+  holder\]
+
+- Takuji Nishimura (Mersenne Twister in Praat) \[contributor, copyright
+  holder\]
+
+- Henry Spencer (Regular expression code in Praat) \[contributor,
+  copyright holder\]
+
+- The NEdit Developers (Regular expression code in Praat) \[contributor,
+  copyright holder\]
+
+- University of Toronto (Regular expression code in Praat)
+  \[contributor, copyright holder\]
+
+- Apple Computer, Inc. (Code in the Praat sources) \[copyright holder\]
+
+- Unicode, Inc. (Code in the Praat sources) \[copyright holder\]
+
+- Andrei Alexandrescu (Median selection code in Praat) \[contributor,
+  copyright holder\]
+
+- Gerard Jungman (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Brian Gough (GNU Scientific Library headers) \[contributor, copyright
+  holder\]
+
+- James Theiler (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Thomas Walter (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Jim Davies (GNU Scientific Library headers) \[contributor, copyright
+  holder\]
+
+- Michael Booth (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Reid Priedhorsky (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Patrick Alken (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Ivo Alxneit (GNU Scientific Library headers) \[contributor, copyright
+  holder\]
+
+- David Morrison (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Fabrice Rossi (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Jason H. Stover (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Lowell Johnson (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Mark Galassi (GNU Scientific Library headers) \[contributor, copyright
+  holder\]
+
+- Simone Piccardi (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Szymon Jaroszewicz (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Jorma Olavi Tähtinen (GNU Scientific Library headers) \[contributor,
+  copyright holder\]
+
+- Andrew Makhorin (GLPK headers) \[contributor, copyright holder\]
+
+- Heinrich Schuchardt (GLPK headers) \[contributor, copyright holder\]
+
+- Timothy A. Davis (GLPK headers) \[contributor, copyright holder\]
+
+- Jonathan Duddington (eSpeak NG headers) \[contributor, copyright
+  holder\]
+
+- Reece H. Dunn (eSpeak NG headers) \[contributor, copyright holder\]
+
+- Juho Hiltunen (eSpeak NG headers) \[contributor, copyright holder\]
+
+- Gilles Casse (eSpeak NG headers) \[contributor, copyright holder\]
+
+- Jon Iles (eSpeak NG headers) \[contributor, copyright holder\]
+
+- Nick Ing-Simmons (eSpeak NG headers) \[contributor, copyright holder\]
+
+- Ross Bencina (PortAudio headers) \[contributor, copyright holder\]
+
+- Phil Burk (PortAudio headers) \[contributor, copyright holder\]
+
+- David Viens (PortAudio headers) \[contributor, copyright holder\]
+
+- Andrew Baldwin (PortAudio headers) \[contributor, copyright holder\]
+
+- Robert Marsanyi (PortAudio headers) \[contributor, copyright holder\]
+
+- Dmitry Kostjuchenko (PortAudio headers) \[contributor, copyright
+  holder\]
+
+- Bjorn Roche (PortAudio headers) \[contributor, copyright holder\]
+
+- Josh Coalson (libFLAC) \[contributor, copyright holder\]
+
+- Xiph.Org Foundation (libFLAC) \[copyright holder\]
+
+- Timothy B. Terriberry (CC0 code in libFLAC) \[contributor\]
+
+- Martin Reinecke (pocketfft) \[contributor, copyright holder\]
+
+- Peter Bell (pocketfft) \[contributor, copyright holder\]
+
+- Tan Ping Liang (pocketfft) \[contributor, copyright holder\]
+
+- Matteo Frigo (pocketfft) \[contributor, copyright holder\]
+
+- Cris Luengo (pocketfft) \[contributor, copyright holder\]
+
+- Max-Planck-Society (pocketfft) \[copyright holder\]
+
+- Massachusetts Institute of Technology (pocketfft) \[copyright holder\]
+
+- Free Software Foundation, Inc. (GNU Scientific Library) \[copyright
+  holder\]

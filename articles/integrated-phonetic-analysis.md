@@ -55,6 +55,7 @@ you would load existing recordings.
 library(pladdrr)
 #> pladdrr: direct access to Praat's core algorithms from R.
 #> See ?pladdrr for an overview, or citation("pladdrr") for citation details.
+pladdrr_threads(2)  # use at most 2 threads
 
 # Create synthetic audio (440 Hz tone)
 sound <- Sound$create_tone(
