@@ -345,8 +345,9 @@ so the object is freed with <code>delete</code> instead of Praat’s
 <code>static</code>, which breaks the <code>module_init.cpp</code> link.
 Fix if needed before building.</li>
 <li>Add R wrapper in <code>R/batch-queries.R</code> + entry in
-<code>NAMESPACE</code>
-</li>
+<code>NAMESPACE</code>. Call the export by symbol,
+<code>.my_batch_fn()</code> or <code>.Call(`_pladdrr_...`)</code>, never
+by name string (pitfall 17)</li>
 <li>Add delegating method to the object’s
 <code>R/*-wrapper.R</code>
 </li>

@@ -123,6 +123,8 @@ R/
 </li>
 <li>
 <code><a href="reference/get_jitter_shimmer_batch.html">get_jitter_shimmer_batch()</a></code> returns all 6 shimmer metrics in one C++ call</li>
+<li>DLL takes registered symbols only: load modules with <code>get_module("x_module")</code> (<code>pladdrr:::</code> outside the package), not <code><a href="https://rdrr.io/pkg/Rcpp/man/Module.html" class="external-link">Rcpp::Module()</a></code> by name; <code>.Call(`_pladdrr_fn`)</code>, never <code>.Call("_pladdrr_fn")</code>
+</li>
 </ul></div>
 <div class="section level2">
 <h2 id="cpps-parameter-defaults">CPPS parameter defaults<a class="anchor" aria-label="anchor" href="#cpps-parameter-defaults"></a></h2>

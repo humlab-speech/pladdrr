@@ -411,6 +411,20 @@ interpolation, `get_rms`/`get_energy`/`get_power` treat `0` as the whole
 range, Spectrum `as_matrix` is 2 x nx (real, imaginary), Table
 statistics raise on a bad column rather than returning `NA`.
 
+### 17. Loading modules or native routines by name
+
+The DLL accepts registered symbol objects only (`R_forceSymbols(TRUE)`).
+
+| Do not | Do |
+|----|----|
+| `Rcpp::Module("sound_module", PACKAGE = "pladdrr")` | `get_module("sound_module")`, or `pladdrr:::get_module()` outside the package |
+| `.Call("_pladdrr_name", x)` | `` .Call(`_pladdrr_name`, x) `` |
+
+`get_module()` (`R/zzz.R`) boots a module through its
+`_rcpp_module_boot_<name>` symbol and caches it. In tests, do not
+swallow a load error in a skip helper: a wrong loading call then turns
+into silent skips instead of failures.
+
 ------------------------------------------------------------------------
 
 ## Deprecated API Migration

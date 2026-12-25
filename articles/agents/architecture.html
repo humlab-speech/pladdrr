@@ -538,6 +538,28 @@ table in <code>module_init.cpp</code> merges <code>CallEntries</code> +
 call. <code>R_registerRoutines</code> REPLACES previous registrations,
 so both must be in a single call.</p>
 </div>
+<div class="section level3">
+<h3 id="registered-symbols-only">Registered Symbols Only<a class="anchor" aria-label="anchor" href="#registered-symbols-only"></a>
+</h3>
+<p><code>register_module_entries()</code>
+(<code>src/module_init.cpp</code>) calls
+<code>R_useDynamicSymbols(dll, FALSE)</code> and
+<code>R_forceSymbols(dll, TRUE)</code> after
+<code>R_registerRoutines</code>. Keep that order: re-registering
+switches dynamic lookup back on. Consequences:</p>
+<ul>
+<li>
+<code><a href="https://rdrr.io/r/base/CallExternal.html" class="external-link">.Call()</a></code> takes the symbol object
+(<code>.Call(`_pladdrr_name`, ...)</code>), never a name string.</li>
+<li>
+<code>Rcpp::Module("x_module", PACKAGE = "pladdrr")</code> cannot
+find the boot function. Use <code>get_module("x_module")</code>, which
+calls the boot symbol and passes the module pointer to
+<code><a href="https://rdrr.io/pkg/Rcpp/man/Module.html" class="external-link">Rcpp::Module()</a></code>.</li>
+<li>A new module needs its <code>_rcpp_module_boot_&lt;name&gt;</code>
+entry in <code>ModuleEntries</code>.</li>
+</ul>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

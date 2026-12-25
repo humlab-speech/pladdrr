@@ -119,6 +119,26 @@
 Release-by-release notes; the full archive is in <a href="history.html">version history</a>.</p>
 <ul>
 <li>
+<strong>Development (2026-12) — registered symbols only:</strong>
+<ul>
+<li>The DLL sets <code>R_useDynamicSymbols(FALSE)</code> and
+<code>R_forceSymbols(TRUE)</code>, as R-devel’s native-registration
+check requires.</li>
+<li>
+<strong>Modules:</strong> load with
+<code>get_module("sound_module")</code> (from outside the package,
+<code>pladdrr:::get_module()</code>).
+<code>Rcpp::Module("sound_module", PACKAGE = "pladdrr")</code> now fails
+with <code>no such symbol _rcpp_module_boot_sound_module</code>.</li>
+<li>
+<strong>Native calls:</strong> pass the symbol object,
+<code>.Call(`_pladdrr_name`, ...)</code>. A name string,
+<code>.Call("_pladdrr_name", ...)</code>, no longer resolves. See
+pitfall 17 in the <a href="agent-guide-pitfalls.html">pitfalls
+guide</a>.</li>
+</ul>
+</li>
+<li>
 <strong>Development (2026-11) — module/export deduplication (branch
 <code>refactor/dedupe-module-exports</code>):</strong>
 <ul>

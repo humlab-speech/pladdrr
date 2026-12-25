@@ -5,6 +5,19 @@ Guide](https://humlab-speech.github.io/pladdrr/articles/agents/agent-guide.md).
 Release-by-release notes; the full archive is in [version
 history](https://humlab-speech.github.io/pladdrr/articles/agents/history.md).
 
+- **Development (2026-12) — registered symbols only:**
+  - The DLL sets `R_useDynamicSymbols(FALSE)` and
+    `R_forceSymbols(TRUE)`, as R-devel’s native-registration check
+    requires.
+  - **Modules:** load with `get_module("sound_module")` (from outside
+    the package, `pladdrr:::get_module()`).
+    `Rcpp::Module("sound_module", PACKAGE = "pladdrr")` now fails with
+    `no such symbol _rcpp_module_boot_sound_module`.
+  - **Native calls:** pass the symbol object,
+    `` .Call(`_pladdrr_name`, ...) ``. A name string,
+    `.Call("_pladdrr_name", ...)`, no longer resolves. See pitfall 17 in
+    the [pitfalls
+    guide](https://humlab-speech.github.io/pladdrr/articles/agents/agent-guide-pitfalls.md).
 - **Development (2026-11) — module/export deduplication (branch
   `refactor/dedupe-module-exports`):**
   - **Single implementation of instance getters.** Formant (15),

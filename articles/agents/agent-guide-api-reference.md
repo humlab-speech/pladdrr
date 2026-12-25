@@ -119,7 +119,9 @@ moments <- get_spectral_moments_batch(spectrogram, power = 2.0)
     `extern const R_CallMethodDef CallEntries[]` (NOT `static`) —
     `compileAttributes` resets it to `static`, which breaks the
     `module_init.cpp` link. Fix if needed before building.
-7.  Add R wrapper in `R/batch-queries.R` + entry in `NAMESPACE`
+7.  Add R wrapper in `R/batch-queries.R` + entry in `NAMESPACE`. Call
+    the export by symbol, `.my_batch_fn()` or
+    `` .Call(`_pladdrr_...`) ``, never by name string (pitfall 17)
 8.  Add delegating method to the object’s `R/*-wrapper.R`
 
 ### Step 4 — Numerical traps in Praat DSP

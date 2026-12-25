@@ -79,6 +79,10 @@ they silently render as one run-on paragraph.
   `(sound, pitch_floor, pitch_ceiling, time_step=0, max_period_factor, max_amplitude_factor)`
 - [`get_jitter_shimmer_batch()`](https://humlab-speech.github.io/pladdrr/reference/get_jitter_shimmer_batch.md)
   returns all 6 shimmer metrics in one C++ call
+- DLL takes registered symbols only: load modules with
+  `get_module("x_module")` (`pladdrr:::` outside the package), not
+  [`Rcpp::Module()`](https://rdrr.io/pkg/Rcpp/man/Module.html) by name;
+  `` .Call(`_pladdrr_fn`) ``, never `.Call("_pladdrr_fn")`
 
 ## CPPS parameter defaults
 

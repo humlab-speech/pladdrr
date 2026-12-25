@@ -368,3 +368,19 @@ registration table. The patch converts `static` to `extern` in
 `module_init.cpp` merges `CallEntries` + `ModuleEntries` into one
 `R_registerRoutines` call. `R_registerRoutines` REPLACES previous
 registrations, so both must be in a single call.
+
+### Registered Symbols Only
+
+`register_module_entries()` (`src/module_init.cpp`) calls
+`R_useDynamicSymbols(dll, FALSE)` and `R_forceSymbols(dll, TRUE)` after
+`R_registerRoutines`. Keep that order: re-registering switches dynamic
+lookup back on. Consequences:
+
+- [`.Call()`](https://rdrr.io/r/base/CallExternal.html) takes the symbol
+  object (`` .Call(`_pladdrr_name`, ...) ``), never a name string.
+- `Rcpp::Module("x_module", PACKAGE = "pladdrr")` cannot find the boot
+  function. Use `get_module("x_module")`, which calls the boot symbol
+  and passes the module pointer to
+  [`Rcpp::Module()`](https://rdrr.io/pkg/Rcpp/man/Module.html).
+- A new module needs its `_rcpp_module_boot_<name>` entry in
+  `ModuleEntries`.

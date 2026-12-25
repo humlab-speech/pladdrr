@@ -538,6 +538,38 @@ string interpolation,
 treat <code>0</code> as the whole range, Spectrum <code>as_matrix</code>
 is 2 x nx (real, imaginary), Table statistics raise on a bad column
 rather than returning <code>NA</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="pitfall-17-registered-symbols">17. Loading modules or native routines by name<a class="anchor" aria-label="anchor" href="#pitfall-17-registered-symbols"></a>
+</h3>
+<p>The DLL accepts registered symbol objects only
+(<code>R_forceSymbols(TRUE)</code>).</p>
+<table class="table">
+<colgroup>
+<col width="66%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Do not</th>
+<th>Do</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>Rcpp::Module("sound_module", PACKAGE = "pladdrr")</code></td>
+<td>
+<code>get_module("sound_module")</code>, or
+<code>pladdrr:::get_module()</code> outside the package</td>
+</tr>
+<tr class="even">
+<td><code>.Call("_pladdrr_name", x)</code></td>
+<td><code>.Call(`_pladdrr_name`, x)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>get_module()</code> (<code>R/zzz.R</code>) boots a module
+through its <code>_rcpp_module_boot_&lt;name&gt;</code> symbol and
+caches it. In tests, do not swallow a load error in a skip helper: a
+wrong loading call then turns into silent skips instead of failures.</p>
 <hr>
 </div>
 </div>
