@@ -356,8 +356,8 @@ loudness_time_series <- vapply(seq(0, 0.5, by = 0.01),
 rm(cochlea)
 gc()  # Force garbage collection
 #>           used  (Mb) gc trigger  (Mb) max used  (Mb)
-#> Ncells 1871330 100.0    3344641 178.7  3344641 178.7
-#> Vcells 3149043  24.1    8388608  64.0  7424377  56.7
+#> Ncells 1871330 100.0    3344630 178.7  3344630 178.7
+#> Vcells 3149043  24.1    8388608  64.0  7424281  56.7
 ```
 
 ## Comparison with Traditional Analysis
