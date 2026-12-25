@@ -920,7 +920,7 @@ pp_get_mean_period_direct <- function(pointprocess,
     pointprocess
   }
   
-  .Call("_pladdrr_get_point_process_mean_period_direct",
+  .Call(`_pladdrr_get_point_process_mean_period_direct`,
     pp_ptr,
     as.numeric(from_time),
     as.numeric(to_time),
@@ -963,7 +963,7 @@ pp_get_stdev_period_direct <- function(pointprocess,
     pointprocess
   }
 
-  .Call("_pladdrr_get_point_process_stdev_period_direct",
+  .Call(`_pladdrr_get_point_process_stdev_period_direct`,
     pp_ptr,
     as.numeric(from_time),
     as.numeric(to_time),

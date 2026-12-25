@@ -11,8 +11,7 @@
 #' @noRd
 .load_pitch_module <- function() {
   if (is.null(.pitch_module_env$module)) {
-    .pitch_module_env$module <- Rcpp::Module("pitch_module",
-      PACKAGE = "pladdrr")
+    .pitch_module_env$module <- boot_module("pitch_module")
   }
   .pitch_module_env$module
 }

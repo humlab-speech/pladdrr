@@ -200,7 +200,7 @@ test_that(
   expect_error(s$extract_electroglottogram(channel = 0), "Channel out of range")
 
   # the module entry point (used by test-phase4-modules.R) is guarded too
-  egg_mod <- Rcpp::Module("electroglottogram_module", PACKAGE = "pladdrr")
+  egg_mod <- pladdrr:::get_module("electroglottogram_module")
   expect_error(egg_mod$Sound_extract_Electroglottogram(s$get_xptr(), 99L, FALSE),
     "Channel out of range")
 })

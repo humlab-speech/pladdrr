@@ -4,6 +4,17 @@
 # Cache for loaded modules
 .module_cache <- new.env(parent = emptyenv())
 
+#' Boot an Rcpp Module through its registered symbol object
+#'
+#' The DLL sets R_forceSymbols(TRUE), so Rcpp::Module("name") cannot look up
+#' the boot function by name.
+#' @noRd
+boot_module <- function(name) {
+  boot <- get(paste0("_rcpp_module_boot_", name), envir = topenv())
+  # do.call: R CMD check cannot resolve a symbol held in a local variable
+  Rcpp::Module(do.call(.Call, list(boot)), PACKAGE = "pladdrr")
+}
+
 #' Get a loaded Rcpp Module by name
 #' @param name Module name (e.g., "pitch_module")
 #' @return The loaded Rcpp Module
@@ -12,7 +23,7 @@
 get_module <- function(name) {
   if (!exists(name, envir = .module_cache)) {
     .module_cache[[name]] <- tryCatch(
-      Rcpp::Module(name, PACKAGE = "pladdrr"),
+      boot_module(name),
       error = function(e) {
         # nocov start
         stop("pladdrr: failed to load Rcpp module '", name, "' - ",

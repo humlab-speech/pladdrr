@@ -9,7 +9,7 @@ library(data.table)
 
 skip_if_no_module <- function(module_name) {
   tryCatch({
-    mod <- Rcpp::Module(paste0(module_name, "_module"), PACKAGE = "pladdrr")
+    mod <- pladdrr:::get_module(paste0(module_name, "_module"))
     TRUE
   }, error = function(e) {
     skip(paste0(module_name, " module not available"))
@@ -25,7 +25,7 @@ skip_if_no_module <- function(module_name) {
 PHASE4_PC_PREAMBLE <- c(
   "skip_if_no_module <- function(module_name) {",
   "  tryCatch({",
-  "    mod <- Rcpp::Module(paste0(module_name, '_module'), PACKAGE = 'pladdrr')",
+  "    mod <- pladdrr:::get_module(paste0(module_name, '_module'))",
   "    TRUE",
   "  }, error = function(e) {",
   "    skip(paste0(module_name, ' module not available'))",
@@ -35,7 +35,7 @@ PHASE4_PC_PREAMBLE <- c(
   "sound_ptr <- snd$.xptr",
   "spectrum <- snd$to_spectrum()",
   "spec_ptr <- spectrum$.xptr",
-  "pc_mod <- Rcpp::Module('powercepstrum_module', PACKAGE = 'pladdrr')",
+  "pc_mod <- pladdrr:::get_module('powercepstrum_module')",
   "pc_ptr <- pc_mod$Spectrum_to_PowerCepstrum(spec_ptr)",
   "rpc <- new(pc_mod$RPowerCepstrum, pc_ptr)",
   "pcg_ptr <- pc_mod$Sound_to_PowerCepstrogram(sound_ptr, 60, 0.01, 5000, 50)",
@@ -49,7 +49,7 @@ PHASE4_PC_PREAMBLE <- c(
 test_that("RMatrix module loads correctly", {
   skip_if_no_module("matrix")
 
-  mod <- Rcpp::Module("matrix_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("matrix_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RMatrix))
 })
@@ -57,7 +57,7 @@ test_that("RMatrix module loads correctly", {
 test_that("RMatrix can be created from R matrix", {
   skip_if_no_module("matrix")
 
-  mod <- Rcpp::Module("matrix_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("matrix_module")
 
   # Create simple R matrix
   r_mat <- matrix(1:12, nrow = 3, ncol = 4)
@@ -72,7 +72,7 @@ test_that("RMatrix can be created from R matrix", {
 test_that("RMatrix statistics work", {
   skip_if_no_module("matrix")
 
-  mod <- Rcpp::Module("matrix_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("matrix_module")
   r_mat <- matrix(1:12, nrow = 3, ncol = 4)
   ptr <- mod$Matrix_from_r_matrix(r_mat)
   rmatrix <- new(mod$RMatrix, ptr)
@@ -88,7 +88,7 @@ test_that("RMatrix statistics work", {
 test_that("RMatrix value access works", {
   skip_if_no_module("matrix")
 
-  mod <- Rcpp::Module("matrix_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("matrix_module")
   r_mat <- matrix(1:12, nrow = 3, ncol = 4)
   ptr <- mod$Matrix_from_r_matrix(r_mat)
   rmatrix <- new(mod$RMatrix, ptr)
@@ -108,7 +108,7 @@ test_that("RMatrix value access works", {
 test_that("RMatrix export works", {
   skip_if_no_module("matrix")
 
-  mod <- Rcpp::Module("matrix_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("matrix_module")
   r_mat <- matrix(1:12, nrow = 3, ncol = 4)
   ptr <- mod$Matrix_from_r_matrix(r_mat)
   rmatrix <- new(mod$RMatrix, ptr)
@@ -125,7 +125,7 @@ test_that("RMatrix export works", {
 test_that("RCepstrum module loads correctly", {
   skip_if_no_module("cepstrum")
 
-  mod <- Rcpp::Module("cepstrum_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("cepstrum_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RCepstrum))
 })
@@ -137,7 +137,7 @@ test_that("RCepstrum can be created from Sound", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  cep_mod <- Rcpp::Module("cepstrum_module", PACKAGE = "pladdrr")
+  cep_mod <- pladdrr:::get_module("cepstrum_module")
   cep_ptr <- cep_mod$Sound_to_Cepstrum(sound_ptr)
 
   rcepstrum <- new(cep_mod$RCepstrum, cep_ptr)
@@ -152,7 +152,7 @@ test_that("RCepstrum export works", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  cep_mod <- Rcpp::Module("cepstrum_module", PACKAGE = "pladdrr")
+  cep_mod <- pladdrr:::get_module("cepstrum_module")
   cep_ptr <- cep_mod$Sound_to_Cepstrum(sound_ptr)
   rcepstrum <- new(cep_mod$RCepstrum, cep_ptr)
 
@@ -169,7 +169,7 @@ test_that("RCepstrum export works", {
 test_that("RPowerCepstrum module loads correctly", {
   skip_if_no_module("powercepstrum")
 
-  mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("powercepstrum_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RPowerCepstrum))
   expect_false(is.null(mod$RPowerCepstrogram))
@@ -184,7 +184,7 @@ test_that("RPowerCepstrum can be created from Spectrum", {
   spectrum <- snd$to_spectrum()
   spec_ptr <- spectrum$.xptr
 
-  pc_mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  pc_mod <- pladdrr:::get_module("powercepstrum_module")
   pc_ptr <- pc_mod$Spectrum_to_PowerCepstrum(spec_ptr)
 
   rpc <- new(pc_mod$RPowerCepstrum, pc_ptr)
@@ -199,7 +199,7 @@ test_that("RPowerCepstrogram can be created from Sound", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  pc_mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  pc_mod <- pladdrr:::get_module("powercepstrum_module")
   pcg_ptr <- pc_mod$Sound_to_PowerCepstrogram(sound_ptr, 60, 0.01, 5000, 50)
 
   rpcg <- new(pc_mod$RPowerCepstrogram, pcg_ptr)
@@ -221,7 +221,7 @@ probe_test(
   spectrum <- snd$to_spectrum()
   spec_ptr <- spectrum$.xptr
 
-  pc_mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  pc_mod <- pladdrr:::get_module("powercepstrum_module")
   pc_ptr <- pc_mod$Spectrum_to_PowerCepstrum(spec_ptr)
   rpc <- new(pc_mod$RPowerCepstrum, pc_ptr)
 
@@ -278,7 +278,7 @@ probe_test(
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  pc_mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  pc_mod <- pladdrr:::get_module("powercepstrum_module")
   pcg_ptr <- pc_mod$Sound_to_PowerCepstrogram(sound_ptr, 60, 0.01, 5000, 50)
   rpcg <- new(pc_mod$RPowerCepstrogram, pcg_ptr)
 
@@ -318,7 +318,7 @@ probe_test(
 
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
-  pc_mod <- Rcpp::Module("powercepstrum_module", PACKAGE = "pladdrr")
+  pc_mod <- pladdrr:::get_module("powercepstrum_module")
 
   expect_error(pc_mod$Sound_to_PowerCepstrogram(sound_ptr, 0, 0.01, 5000, 50),
                "pitch_floor must be positive")
@@ -335,7 +335,7 @@ probe_test(
 test_that("RCochleagram module loads correctly", {
   skip_if_no_module("cochleagram")
 
-  mod <- Rcpp::Module("cochleagram_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("cochleagram_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RCochleagram))
 })
@@ -347,7 +347,7 @@ test_that("RCochleagram can be created from Sound", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  coch_mod <- Rcpp::Module("cochleagram_module", PACKAGE = "pladdrr")
+  coch_mod <- pladdrr:::get_module("cochleagram_module")
   coch_ptr <- coch_mod$Sound_to_Cochleagram(sound_ptr, 0.01, 0.1, 0.03, 0.05)
 
   rcoch <- new(coch_mod$RCochleagram, coch_ptr)
@@ -363,7 +363,7 @@ test_that("RCochleagram export works", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  coch_mod <- Rcpp::Module("cochleagram_module", PACKAGE = "pladdrr")
+  coch_mod <- pladdrr:::get_module("cochleagram_module")
   coch_ptr <- coch_mod$Sound_to_Cochleagram(sound_ptr, 0.01, 0.1, 0.03, 0.05)
   rcoch <- new(coch_mod$RCochleagram, coch_ptr)
 
@@ -380,7 +380,7 @@ test_that("RCochleagram export works", {
 test_that("RExcitation module loads correctly", {
   skip_if_no_module("excitation")
 
-  mod <- Rcpp::Module("excitation_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("excitation_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RExcitation))
 })
@@ -394,7 +394,7 @@ test_that("RExcitation can be created from Spectrum", {
   spectrum <- snd$to_spectrum()
   spec_ptr <- spectrum$.xptr
 
-  exc_mod <- Rcpp::Module("excitation_module", PACKAGE = "pladdrr")
+  exc_mod <- pladdrr:::get_module("excitation_module")
   exc_ptr <- exc_mod$Spectrum_to_Excitation(spec_ptr, 0.1)
 
   rexc <- new(exc_mod$RExcitation, exc_ptr)
@@ -411,7 +411,7 @@ test_that("RExcitation loudness works", {
   spectrum <- snd$to_spectrum()
   spec_ptr <- spectrum$.xptr
 
-  exc_mod <- Rcpp::Module("excitation_module", PACKAGE = "pladdrr")
+  exc_mod <- pladdrr:::get_module("excitation_module")
   exc_ptr <- exc_mod$Spectrum_to_Excitation(spec_ptr, 0.1)
   rexc <- new(exc_mod$RExcitation, exc_ptr)
 
@@ -427,7 +427,7 @@ test_that("RExcitation loudness works", {
 test_that("RElectroglottogram module loads correctly", {
   skip_if_no_module("electroglottogram")
 
-  mod <- Rcpp::Module("electroglottogram_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("electroglottogram_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RElectroglottogram))
 })
@@ -439,7 +439,7 @@ test_that("RElectroglottogram can be extracted from Sound", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  egg_mod <- Rcpp::Module("electroglottogram_module", PACKAGE = "pladdrr")
+  egg_mod <- pladdrr:::get_module("electroglottogram_module")
   egg_ptr <- egg_mod$Sound_extract_Electroglottogram(sound_ptr, 1L, FALSE)
 
   regg <- new(egg_mod$RElectroglottogram, egg_ptr)
@@ -455,7 +455,7 @@ test_that("RElectroglottogram export works", {
   snd <- Sound$new(system.file("extdata", "test.flac", package = "pladdrr"))
   sound_ptr <- snd$.xptr
 
-  egg_mod <- Rcpp::Module("electroglottogram_module", PACKAGE = "pladdrr")
+  egg_mod <- pladdrr:::get_module("electroglottogram_module")
   egg_ptr <- egg_mod$Sound_extract_Electroglottogram(sound_ptr, 1L, FALSE)
   regg <- new(egg_mod$RElectroglottogram, egg_ptr)
 
@@ -472,7 +472,7 @@ test_that("RElectroglottogram export works", {
 test_that("RFormantGrid module loads correctly", {
   skip_if_no_module("formantgrid")
 
-  mod <- Rcpp::Module("formantgrid_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("formantgrid_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RFormantGrid))
 })
@@ -480,7 +480,7 @@ test_that("RFormantGrid module loads correctly", {
 test_that("RFormantGrid can be created", {
   skip_if_no_module("formantgrid")
 
-  fg_mod <- Rcpp::Module("formantgrid_module", PACKAGE = "pladdrr")
+  fg_mod <- pladdrr:::get_module("formantgrid_module")
   fg_ptr <- fg_mod$FormantGrid_create(0, 1, 5L, 500, 1000, 50, 50)
 
   rfg <- new(fg_mod$RFormantGrid, fg_ptr)
@@ -492,7 +492,7 @@ test_that("RFormantGrid can be created", {
 test_that("RFormantGrid query works", {
   skip_if_no_module("formantgrid")
 
-  fg_mod <- Rcpp::Module("formantgrid_module", PACKAGE = "pladdrr")
+  fg_mod <- pladdrr:::get_module("formantgrid_module")
   fg_ptr <- fg_mod$FormantGrid_create(0, 1, 5L, 500, 1000, 50, 50)
   rfg <- new(fg_mod$RFormantGrid, fg_ptr)
 
@@ -508,7 +508,7 @@ test_that("RFormantGrid query works", {
 test_that("RFormantGrid modification works", {
   skip_if_no_module("formantgrid")
 
-  fg_mod <- Rcpp::Module("formantgrid_module", PACKAGE = "pladdrr")
+  fg_mod <- pladdrr:::get_module("formantgrid_module")
   fg_ptr <- fg_mod$FormantGrid_create_empty(0, 1, 3L)
   rfg <- new(fg_mod$RFormantGrid, fg_ptr)
 
@@ -531,7 +531,7 @@ test_that("RFormantGrid from Formant works", {
   formant <- snd$to_formant_burg()
   formant_ptr <- formant$.xptr
 
-  fg_mod <- Rcpp::Module("formantgrid_module", PACKAGE = "pladdrr")
+  fg_mod <- pladdrr:::get_module("formantgrid_module")
   fg_ptr <- fg_mod$Formant_to_FormantGrid(formant_ptr)
 
   rfg <- new(fg_mod$RFormantGrid, fg_ptr)

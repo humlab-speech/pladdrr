@@ -4,7 +4,7 @@
 test_that("PowerCepstrogram SIMD detection works", {
   # Should return logical
   simd_available <- tryCatch({
-    .Call("_pladdrr_should_use_simd_for_powercepstrogram_bridge",
+    .Call(`_pladdrr_should_use_simd_for_powercepstrogram_bridge`,
       PACKAGE = "pladdrr")
   }, error = function(e) FALSE)
   

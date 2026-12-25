@@ -12,8 +12,11 @@ This is a new submission, revised after review by Leonore Hochhauser.
   call `pladdrr_threads(2)`, and the parallel helpers now divide that cap among
   their workers.
 - Authors and copyright holders: all holders and authors named in the notices of
-  the bundled third-party code are now in `Authors@R` (roles `ctb`/`cph`). `inst/COPYRIGHTS` lists them by component, and
-  the `Copyright` field points to it.
+  the bundled third-party code are now in `Authors@R` (roles `ctb`/`cph`).
+  `inst/COPYRIGHTS` lists them by component, and the `Copyright` field points to
+  it.
+- The Vorbis and Opusfile headers, which are not compiled or included, are no
+  longer shipped, and their authors are no longer listed.
 
 pladdrr is an object-oriented R interface to Praat's phonetic-analysis DSP
 routines. It vendors a curated subset of Praat's C++ source (`src/praat.github.io`)
@@ -63,20 +66,17 @@ We have removed non-code material from the package wherever possible.
 
 ### Test environments
 
-- local macOS 27.2.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
+- local macOS 27.3.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
   `pladdrr_5.2.0.tar.gz`, including `--run-donttest`
-- win-builder, R-release and R-devel (r90926), 2026-11-26
-- CRAN incoming pretest, Debian (R-devel r90991) and Windows (r90926), 2026-11-26
+- win-builder, R-release and R-devel (r90926), 2026-11-26 (earlier revision)
+- CRAN incoming pretest, Debian (R-devel r90991) and Windows (r90926),
+  2026-11-26 (earlier revision)
 
 ### R CMD check results
 
 On the tarball of this submission, `R CMD check --as-cran` (local R 4.6.1)
-with `--run-donttest` reports 0 errors, 0 warnings and 3 notes:
+with `--run-donttest` reports 0 errors, 0 warnings and 2 notes:
 
 - CRAN incoming feasibility: "New submission".
-- Examples with elapsed time > 5s: the three XPtr examples
-  (`create_window_xptr`, `apply_window_xptr`, `textgrid_filter_xptr`), which
-  compile C++ with RcppXPtrUtils, and `pladdrr-references`. CPU time is at most
-  1.5s for each.
 - HTML manual validation skipped because the local HTML Tidy is too old (local
   environment only).

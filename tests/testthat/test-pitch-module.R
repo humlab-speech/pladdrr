@@ -5,7 +5,7 @@ library(data.table)
 # (requires manual RcppExports.cpp patch after compileAttributes)
 skip_if_no_pitch_module <- function() {
   tryCatch({
-    mod <- Rcpp::Module("pitch_module", PACKAGE = "pladdrr")
+    mod <- pladdrr:::get_module("pitch_module")
     mod$RPitch  # This triggers full initialization
     TRUE
   }, error = function(e) {
@@ -15,7 +15,7 @@ skip_if_no_pitch_module <- function() {
 
 # Helper to get RPitch from R6 Pitch
 get_rpitch <- function(pitch_r6) {
-  mod <- Rcpp::Module("pitch_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("pitch_module")
   pitch_xptr <- pitch_r6$.xptr
   new(mod$RPitch, pitch_xptr)
 }
@@ -23,7 +23,7 @@ get_rpitch <- function(pitch_r6) {
 test_that("RPitch module loads correctly", {
   skip_if_no_pitch_module()
 
-  mod <- Rcpp::Module("pitch_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("pitch_module")
   expect_s4_class(mod, "Module")
   expect_false(is.null(mod$RPitch))
   expect_s4_class(mod$RPitch, "C++Class")
@@ -229,7 +229,7 @@ test_that("RPitch matches R6 Pitch values", {
 test_that(
   "RPitch default (no-arg) constructor fails safely rather than producing a usable object", {
   skip_if_no_pitch_module()
-  mod <- Rcpp::Module("pitch_module", PACKAGE = "pladdrr")
+  mod <- pladdrr:::get_module("pitch_module")
 
   # RPitch() : ptr(R_NilValue) {} - the zero-arg constructor path.
   # Rcpp::XPtr's own constructor rejects a NILSXP (it requires an EXTPTRSXP),

@@ -136,4 +136,6 @@ void register_module_entries(DllInfo* dll) {
     combined[n_call + n_mod] = {NULL, NULL, 0};
 
     R_registerRoutines(dll, NULL, combined.data(), NULL, NULL);
+    // .Call() takes registered symbol objects only, never name strings.
+    R_forceSymbols(dll, TRUE);
 }
