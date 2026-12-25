@@ -58,41 +58,7 @@ This package includes code from the following third-party projects:
    Redistribution and use permitted under BSD-3-Clause terms; the license
    text is in the header of flac_config.h.
 
-4. Vorbis/Ogg Audio Codecs
-   -----------------------
-   Copyright (C) 2002-2020 Xiph.org Foundation
-   Location: src/praat.github.io/external/vorbis/
-   License: BSD-3-Clause (GPL-compatible)
-   Website: https://xiph.org/vorbis/
-   
-   Vorbis is a free audio codec. Used by Praat for audio file I/O.
-   
-   Full license text: src/praat.github.io/external/vorbis/COPYING
-   
-   Redistribution and use permitted under BSD-3-Clause terms.
-   When distributed as part of pladdrr, Vorbis code is included
-   under the overall GPL-3 license (BSD is GPL-compatible).
-
-5. Opusfile
-   --------
-   Copyright (C) 2001-2011 Xiph.Org, Skype Limited, Octasic,
-                           Jean-Marc Valin, Timothy B. Terriberry,
-                           CSIRO, Gregory Maxwell, Mark Borgerding,
-                           Erik de Castro Lopo
-   Location: src/praat.github.io/external/opusfile/
-   License: BSD-3-Clause (GPL-compatible)
-   Website: https://opus-codec.org/
-   
-   Opusfile provides API for decoding Opus audio files.
-   Used by Praat for Opus format support.
-   
-   Full license text: src/praat.github.io/external/opusfile/COPYING
-   
-   Redistribution and use permitted under BSD-3-Clause terms.
-   When distributed as part of pladdrr, Opusfile code is included
-   under the overall GPL-3 license (BSD is GPL-compatible).
-
-6. Other components of the Praat source tree
+4. Other components of the Praat source tree
    -----------------------------------------
    All paths are below src/praat.github.io/. The notices in the individual
    files apply.
@@ -104,10 +70,7 @@ This package includes code from the following third-party projects:
    external/portaudio/ (headers; MIT): Ross Bencina, Phil Burk, David Viens,
      Andrew Baldwin, Robert Marsanyi, Dmitry Kostjuchenko, Bjorn Roche
    external/mp3/ (GPL-2-or-later): Erez Volk
-   external/opusfile/ (BSD-3-Clause): also Google Inc., Vidyo Inc., Parrot,
-     Andrew Allen, Koen Vos
-   external/vorbis/: Christopher (Monty) Montgomery
-   melder/, dwsys/, fon/: Erez Volk, Tom Naughton, Hansjoerg Mixdorff,
+    melder/, dwsys/, fon/: Erez Volk, Tom Naughton, Hansjoerg Mixdorff,
      Apple Computer, Inc., Unicode, Inc. (Unicode character data),
      Makoto Matsumoto and Takuji Nishimura (Mersenne Twister),
      Henry Spencer, the NEdit developers and the University of Toronto
@@ -117,8 +80,6 @@ This package includes code from the following third-party projects:
 
    src/pocketfft/ also carries notices of Peter Bell, Tan Ping Liang,
    Matteo Frigo, the Massachusetts Institute of Technology and Cris Luengo.
-
-Contributors to pladdrr itself: Tomas Skotare, Johan von Boer.
 
 Not distributed
 ---------------
@@ -137,7 +98,7 @@ All third-party components are compatible with GPL-3:
 - GPL-2-or-later (Praat): Can be distributed under GPL-3
 - GPL-3-or-later (GSL, GLPK, eSpeak NG): Exact match
 - MIT (PortAudio), BSL-1.0 (median selection): Permissive, GPL-compatible
-- BSD-3-Clause (pocketfft, Vorbis, Opusfile): Permissive, GPL-compatible
+- BSD-3-Clause (pocketfft, libFLAC): Permissive, GPL-compatible
 
 The pladdrr package as a whole is distributed under GPL-3.
 

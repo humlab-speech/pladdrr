@@ -24,20 +24,6 @@
       "@id": "https://orcid.org/0000-0003-3373-0934"
     }
   ],
-  "contributor": [
-    {
-      "@type": "Person",
-      "givenName": "Tomas",
-      "familyName": "Skotare",
-      "@id": "https://orcid.org/0000-0001-8445-0559"
-    },
-    {
-      "@type": "Person",
-      "givenName": "Johan",
-      "familyName": "von Boer",
-      "@id": "https://orcid.org/0000-0003-4188-5872"
-    }
-  ],
   "copyrightHolder": [
     {
       "@type": "Person",

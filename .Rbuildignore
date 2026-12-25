@@ -94,6 +94,9 @@ manual_.*\.cpp$
 # Bundled external libraries: keep the referenced headers, drop the (stubbed) sources
 ^src/praat\.github\.io/external/(?!flac/).*\.(c|cc|cpp)$
 
+# Vorbis and Opusfile are not compiled or included: ship nothing
+^src/praat\.github\.io/external/(opusfile|vorbis)$
+
 # pocketfft: only pocketfft_hdronly.h is used (by dwsys/NUMFourier.cpp);
 # the demo and build files are not. LICENSE.md and README.md are kept.
 ^src/pocketfft/pocketfft_demo\.cc$
@@ -103,7 +106,6 @@ manual_.*\.cpp$
 
 # Compiled/editor-junk build artefacts anywhere under src/
 ^src/.*\.(o|o\.tmp|so|la|exe|backup.*|bak.*|tmp.*|before.*|beforesed|dup|fix|future|rcpp|static|init|with_duplicate|clang-format)$
-^paper$
 ^audit$
 ^pladdrr-audit-.*$
 

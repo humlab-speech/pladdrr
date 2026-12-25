@@ -109,6 +109,8 @@ Authors@R: c(
            comment = "libFLAC"),
     person("Xiph.Org Foundation", role = "cph",
            comment = "libFLAC"),
+    person("Timothy B.", "Terriberry", role = "ctb",
+           comment = "CC0 code in libFLAC"),
     person("Martin", "Reinecke", role = c("ctb", "cph"),
            comment = "pocketfft"),
     person("Peter", "Bell", role = c("ctb", "cph"),

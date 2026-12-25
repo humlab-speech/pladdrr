@@ -12,15 +12,14 @@ This is a new submission, revised after review by Leonore Hochhauser.
   call `pladdrr_threads(2)`, and the parallel helpers now divide that cap among
   their workers.
 - Authors and copyright holders: all holders and authors named in the notices of
-  the bundled third-party code are now in `Authors@R` (roles `ctb`/`cph`), with
-  package contributors as `ctb`. `inst/COPYRIGHTS` lists them by component, and
+  the bundled third-party code are now in `Authors@R` (roles `ctb`/`cph`). `inst/COPYRIGHTS` lists them by component, and
   the `Copyright` field points to it.
 
 pladdrr is an object-oriented R interface to Praat's phonetic-analysis DSP
 routines. It vendors a curated subset of Praat's C++ source (`src/praat.github.io`)
 and compiles it via Rcpp, so results match the Praat application without an
 external Praat installation. Bundled third-party code (Praat, pocketfft,
-libFLAC/Ogg/Vorbis/Opusfile) and its copyright holders are listed in
+libFLAC) and its copyright holders are listed in
 `inst/COPYRIGHTS` and as `cph` in `Authors@R`. Praat is GPL (>= 3), as is the
 package.
 
