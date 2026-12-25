@@ -874,7 +874,7 @@ to_point_process_direct <- function(sound, pitch_floor = 75.0,
 #' @seealso \code{\link{to_point_process_direct}} for the single-object Sound
 #'  method
 #' @export
-to_point_process_from_sound_and_pitch <- function(sound, pitch) {
+to_point_process_from_sound_and_pitch <- function(sound, pitch) { # nolint: object_length_linter.
   sound_ptr <- extract_xptr(sound, "Sound")
   pitch_ptr <- extract_xptr(pitch, "Pitch")
   

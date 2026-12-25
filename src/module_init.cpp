@@ -136,6 +136,8 @@ void register_module_entries(DllInfo* dll) {
     combined[n_call + n_mod] = {NULL, NULL, 0};
 
     R_registerRoutines(dll, NULL, combined.data(), NULL, NULL);
+    // R_registerRoutines switches dynamic lookup back on, so turn it off again.
+    R_useDynamicSymbols(dll, FALSE);
     // .Call() takes registered symbol objects only, never name strings.
     R_forceSymbols(dll, TRUE);
 }
