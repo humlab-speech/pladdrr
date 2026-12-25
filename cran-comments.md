@@ -68,8 +68,8 @@ We have removed non-code material from the package wherever possible.
 
 - local macOS 27.3.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
   `pladdrr_5.2.0.tar.gz`, including `--run-donttest`
-- win-builder, R-devel (r91153), 2026-12-25: 0 errors, 0 warnings, 1 note
-- win-builder, R-release, 2026-11-26 (earlier revision)
+- win-builder, R-release (4.6.2) and R-devel (r91153), 2026-12-25: 0 errors,
+  0 warnings, 1 note
 - CRAN incoming pretest, Debian (R-devel r90991) and Windows (r90926),
   2026-11-26 (earlier revision)
 
