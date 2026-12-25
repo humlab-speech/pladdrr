@@ -68,7 +68,8 @@ We have removed non-code material from the package wherever possible.
 
 - local macOS 27.3.1 (aarch64), R 4.6.1: `R CMD check --as-cran` on
   `pladdrr_5.2.0.tar.gz`, including `--run-donttest`
-- win-builder, R-release and R-devel (r90926), 2026-11-26 (earlier revision)
+- win-builder, R-devel (r91153), 2026-12-25: 0 errors, 0 warnings, 1 note
+- win-builder, R-release, 2026-11-26 (earlier revision)
 - CRAN incoming pretest, Debian (R-devel r90991) and Windows (r90926),
   2026-11-26 (earlier revision)
 
@@ -77,6 +78,8 @@ We have removed non-code material from the package wherever possible.
 On the tarball of this submission, `R CMD check --as-cran` (local R 4.6.1)
 with `--run-donttest` reports 0 errors, 0 warnings and 2 notes:
 
-- CRAN incoming feasibility: "New submission".
+- CRAN incoming feasibility: "New submission". On win-builder this note also
+  lists "mel" as possibly misspelled in DESCRIPTION. It is spelled correctly: the
+  mel scale is a perceptual frequency scale.
 - HTML manual validation skipped because the local HTML Tidy is too old (local
   environment only).
